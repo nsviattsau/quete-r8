@@ -8,7 +8,7 @@ Quête d'anniversaire interactive pour enfants (6–8 ans), dans l'esprit des av
 - Indice : chaque page propose un indice, mais celui qui le prend doit ensuite répondre à une question bonus.
 - Mauvaise réponse : « Oh non, encore une catastrophe ! », et on recule d'une page.
 - **4 chapitres, 14 énigmes, 4 constructions** : le tout-terrain et la fusée (LEGO Classic 11036 et 11037), le pilote, le pont de Léonard en Kapla. Les cachettes contiennent les sacs de briques et les morceaux de notice. Un adulte valide chaque construction avec son code secret, le chrono ne pénalise jamais.
-- **Rôles** dès la première page : Décodeur, Vérificateur, Explorateur, Constructeur. Ils tournent à chaque page. Pas de points ni de classement.
+- **Un seul rôle, le lecteur** : à chaque page, un autre enfant lit la question à voix haute et appuie sur la réponse. Tout le reste se fait ensemble. De 2 à 4 enfants, à choisir au début. Pas de points ni de classement.
 - **Fiches à imprimer** : [fiches/fiches-a-imprimer.pdf](fiches/fiches-a-imprimer.pdf).
 - **Voix d'Anatole** : bouton « Écouter Anatole » en haut, la page est lue en français par la voix du navigateur.
 - **Progression sauvegardée** : après un rafraîchissement, « Reprendre la mission ».
@@ -47,7 +47,7 @@ Projet familial non officiel, sans lien avec les auteurs ou l'éditeur d'Anatole
 
 **Распечатать:** [fiches/fiches-a-imprimer.pdf](fiches/fiches-a-imprimer.pdf) — таблица подготовки, карточка моста Леонардо на французском, шаги 5–10 (2 части), этикетки для пакетиков, картонная дорога.
 
-«Проект X» Анатоля — ракета. 4 главы, 14 загадок, 4 стройки, около часа. Каждая загадка ведёт к тайнику, где лежит пакетик деталей или кусок инструкции. Роли меняются на каждой странице, начиная с первой.
+«Проект X» Анатоля — ракета. 4 главы, 14 загадок, 4 стройки, около часа. Каждая загадка ведёт к тайнику, где лежит пакетик деталей или кусок инструкции. Играют от 2 до 4 детей (число выбирается при старте). Одна роль — чтец: на каждой странице читает следующий ребёнок по кругу, ищут и строят все вместе.
 
 | Стр. | Задание | Ответ | Что в тайнике |
 |---|---|---|---|
@@ -68,9 +68,9 @@ Projet familial non officiel, sans lien avec les auteurs ou l'éditeur d'Anatole
 | 15 | 10, 8, 6, 4, ? | 2 | Пакетик №2 ракеты |
 | 16 | S · É · U · F · E | FUSÉE | Инструкция ракеты |
 | **17** | **Стройка 4: ракета (LEGO 11037)**, затем «Décollage !» | код взрослого | |
-| 18 | Je monte et ne redescends jamais | L'âge | Подарки (наборы LEGO) |
+| 18 | Je monte et ne redescends jamais | L'âge | Наборы LEGO каждому + «библиотека Анатоля» для именинника (книги и игра) |
 
-Финал: «BRAVO, LA BANDE ! VOUS AVEZ RÉPARÉ LE PROJET X !», затем экран с сюрпризом.
+Финал: «BRAVO, LA BANDE ! VOUS AVEZ RÉPARÉ LE PROJET X !», затем экран с сюрпризом: набор LEGO для каждого и «библиотека Анатоля» — подарок именинника, которого выбирают при старте.
 
 **Инструкции LEGO** (бесплатно, распечатать страницы нужной модели): [11036 Creative Vehicles](https://www.lego.com/fr-fr/service/building-instructions/11036), [11037 Les planètes créatives](https://www.lego.com/fr-fr/service/building-instructions/11037). Детали каждой модели заранее разложить по пакетикам.
 

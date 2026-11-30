@@ -97,6 +97,7 @@ button{font:inherit;cursor:pointer}
 .find small{display:block;font-family:var(--hand);font-size:18px;color:var(--green)}
 .role .rn{display:block;font-family:var(--hand);font-size:22px;color:var(--ink);line-height:1.1}
 .role .rj{display:block}
+.find.library{border-color:var(--red);background:#fff4c4}.find.library small{color:var(--red)}
 .contains{font-size:14px;color:var(--green)}
 .launch{font-family:var(--hand);font-size:clamp(36px,10vw,56px);color:var(--red);text-align:center}
 .chap-row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:-6px}
@@ -230,7 +231,7 @@ const ROUTE=[
  {c:3,r:"compte",find:"Le sac n°2 de la fusée"},
  {c:3,r:"fusee",find:"La notice de la fusée"},
  {c:3,m:3},
- {c:4,r:"age",find:"Les cadeaux !"}
+ {c:4,r:"age",find:"Les cadeaux… et la bibliothèque d'Anatole !"}
 ];
 const RIDDLE_IDS=ROUTE.filter(x=>x.r).map(x=>x.r);
 const ROLES=[
@@ -251,7 +252,10 @@ function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
   if(h&&typeof h==="object")Object.keys(h).forEach(id=>{if(RIDDLES[id]&&h[id])RIDDLES[id].hide=h[id]});
 })();
 function saveHides(){const h={};RIDDLE_IDS.forEach(id=>h[id]=RIDDLES[id].hide);return lsSet(K_HIDES,h);}
-let names=lsGet(K_NAMES,null); if(!Array.isArray(names)||names.length!==4)names=["","","",""];
+const K_BAND="anatole-bande-v1";
+let band=lsGet(K_BAND,null);
+if(!band||!Array.isArray(band.names)){const old=lsGet(K_NAMES,null);const nm=Array.isArray(old)?old.slice(0,4):[];while(nm.length<4)nm.push("");const filled=nm.filter(x=>x&&x.trim()).length;band={n:filled>=2?filled:3,names:nm,bday:0};}
+band.n=Math.min(4,Math.max(2,band.n|0||3));while(band.names.length<4)band.names.push("");if(!(band.bday>=0&&band.bday<band.n))band.bday=0;
 let pin=String(lsGet(K_PIN,"")||"");
 
 let pos=0, phase="q", started=false, usedHint=false, bonusN=0, oopsN=0, actx=null, tLeft=0, tId=null;
@@ -262,7 +266,7 @@ function resetProgress(){pos=0;phase="q";usedHint=false;started=false;lsDel(K_PR
 const page=document.getElementById("page");
 const LETTERS=["A","B","C","D"];
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
-const nameOf=j=>esc((names[j]||"").trim()||`Joueur ${j+1}`);
+const nameOf=j=>esc((band.names[j]||"").trim()||`Joueur ${j+1}`);
 function stopTimer(){if(tId){clearInterval(tId);tId=null;}}
 function show(html){stopTimer();if(typeof stopVoice==="function")stopVoice();page.innerHTML=html;window.scrollTo({top:0});}
 function shake(){document.body.classList.remove("oops");void document.body.offsetWidth;document.body.classList.add("oops");}
@@ -275,11 +279,22 @@ function fanfare(){[0,160,320,480].forEach((t,n)=>setTimeout(()=>tone(523*Math.p
 function liftoff(){tone(80,1200,2.2,"sawtooth",.12);}
 
 /* Rôles : ils tournent d'un cran à chaque étape réussie, dès la première page. */
-function childFor(r){return ((r-pos)%4+4)%4;}
-function roleLine(r,mission){return `<span class="who">${nameOf(childFor(r))}</span>, ${ROLES[r].short.toLowerCase()} : ${mission?ROLES[r].jobM:ROLES[r].job}.`;}
-function rolesFull(mission){return `<div class="roles">${ROLES.map((R,r)=>`<div class="role"><b>${R.name}</b><span class="rn">${nameOf(childFor(r))}</span><span class="rj">${mission?R.jobM:R.job}</span></div>`).join("")}</div>`;}
-function rolesMini(){return `<div class="roles-mini">${ROLES.map((R,r)=>`<span>${R.short} : <b>${nameOf(childFor(r))}</b></span>`).join("")}<span class="small">Les rôles changent à chaque page.</span></div>`;}
-
+/* Un seul rôle : le lecteur. Il change à chaque page, à tour de rôle. */
+function reader(){return pos%band.n;}
+function readerLine(mission){return `<p class="turn"><span class="who">${nameOf(reader())}</span> ${mission?"lit l'histoire et les consignes à voix haute. Toute la bande construit ensemble !":"lit la question à voix haute et appuie sur la réponse choisie par la bande."}</p>`;}
+function nextReader(){return `<p class="small">Page suivante, c'est ${nameOf((pos+1)%band.n)} qui lit.</p>`;}
+function bandForm(){
+  return `<div class="parent"><div><label for="nb">Nombre d'enfants</label><select id="nb">${[2,3,4].map(k=>`<option value="${k}" ${band.n===k?"selected":""}>${k}</option>`).join("")}</select></div>
+  ${[0,1,2,3].map(j=>`<div class="kid" data-j="${j}" ${j>=band.n?"hidden":""}><label for="n${j}">Enfant ${j+1}</label><input id="n${j}" value="${esc(band.names[j])}" autocomplete="off"></div>`).join("")}
+  <div><label for="bd">Qui fête son anniversaire ?</label><select id="bd"></select></div></div>`;
+}
+function bandWire(){
+  const nb=document.getElementById("nb"), bd=document.getElementById("bd");
+  const fill=()=>{const n=+nb.value, cur=bd.value===""?band.bday:+bd.value;page.querySelectorAll(".kid").forEach(el=>el.hidden=+el.dataset.j>=n);
+    bd.innerHTML=[...Array(n).keys()].map(j=>{const v=document.getElementById("n"+j).value.trim()||`Enfant ${j+1}`;return `<option value="${j}" ${j===(cur<n?cur:0)?"selected":""}>${esc(v)}</option>`;}).join("");};
+  nb.onchange=fill;page.querySelectorAll(".kid input").forEach(i=>i.oninput=fill);fill();
+}
+function bandRead(){const n=+document.getElementById("nb").value;band={n,names:[0,1,2,3].map(j=>document.getElementById("n"+j).value.trim()),bday:+document.getElementById("bd").value||0};return lsSet(K_BAND,band);}
 function progress(){
   let done=pos; if(phase==="victory"||phase==="surprise")done=ROUTE.length;
   const seen=ROUTE.slice(0,done), r=seen.filter(x=>x.r).length, m=seen.filter(x=>x.m!=null).length;
@@ -318,14 +333,14 @@ function intro(){
   if(rs)rs.onclick=()=>{audio();resume();};
   if(rr)rr.onclick=()=>{rr.textContent="Sûr ? Appuyez encore pour tout recommencer";rr.onclick=()=>{resetProgress();intro();};};
 }
-/* Présentation des rôles avant la première page. */
+/* Comment on joue : un lecteur par page, tout le reste ensemble. */
 function rolesIntro(){
   pos=0;document.getElementById("stepLabel").textContent="La bande";
-  show(`<h2>Qui fait quoi dans la bande ?</h2>
-  <p class="msg">Une vraie bande, ça travaille ensemble ! Chacun a un rôle. À chaque page, les rôles tournent : tout le monde va lire, chercher, vérifier et construire.</p>
-  ${rolesFull(false)}
-  <p class="small">Pendant les constructions, les rôles changent un peu : le Décodeur lit les consignes, le Constructeur tient la notice, l'Explorateur cherche les pièces, le Vérificateur s'assure que chacun participe.</p>
-  <p class="small">Si le Décodeur ne sait pas encore bien lire, la bande l'aide !</p>
+  show(`<h2>Comment joue la bande ?</h2>
+  <p class="msg">À chaque page, un enfant différent est <b>le lecteur</b> : il lit la question à voix haute et appuie sur la réponse que la bande a choisie ensemble. Chacun son tour :</p>
+  <ol class="todo">${[...Array(band.n).keys()].map(j=>`<li>${nameOf(j)}</li>`).join("")}</ol>
+  <p class="msg">Tout le reste, on le fait <b>tous ensemble</b> : chercher les cachettes, construire, réfléchir.</p>
+  <p class="small">Si le lecteur ne sait pas encore bien lire, la bande l'aide ! Le bouton « Écouter Anatole » peut aussi lire la page.</p>
   <button class="big" id="go" type="button">C'est parti !</button>`);
   document.getElementById("go").onclick=start;
 }
@@ -343,17 +358,18 @@ function setup(next){
   show(`<h2>Préparation</h2>
   <p class="msg">Avant de commencer, un adulte choisit un code secret à 4 chiffres. Il sert à valider les constructions et à ouvrir le Mode parent.</p>
   <div class="parent pinbox"><div><label for="p1">Code secret</label>${pinInput("p1")}</div><div><label for="p2">Encore une fois</label>${pinInput("p2")}</div></div>
-  <p class="msg">Les prénoms de la bande, pour les rôles :</p>
-  <div class="parent">${[0,1,2,3].map(j=>`<div><label for="n${j}">Enfant ${j+1}</label><input id="n${j}" value="${esc(names[j])}" autocomplete="off"></div>`).join("")}</div>
+  <p class="msg">La bande :</p>
+  ${bandForm()}
   <p class="err" id="err"></p>
   <div class="row"><button class="big" id="ok" type="button">Valider</button><button class="big red" id="back" type="button">Retour</button></div>`);
   document.getElementById("ok").onclick=()=>{
     const a=document.getElementById("p1").value.trim(), b=document.getElementById("p2").value.trim();
     if(!/^\d{4}$/.test(a)){document.getElementById("err").textContent="Le code doit avoir 4 chiffres.";return;}
     if(a!==b){document.getElementById("err").textContent="Les deux codes ne sont pas pareils.";return;}
-    pin=a;lsSet(K_PIN,pin);names=[0,1,2,3].map(j=>document.getElementById("n"+j).value.trim());lsSet(K_NAMES,names);next();
+    pin=a;lsSet(K_PIN,pin);bandRead();next();
   };
   document.getElementById("back").onclick=intro;
+  bandWire();
 }
 function pinCheck(title,msg,onOk,onCancel){
   show(`<h2>${title}</h2><p class="msg">${msg}</p>
@@ -371,12 +387,11 @@ function answersHTML(list){return `<div class="answers">${list.map((a,k)=>`<butt
 function question(){
   phase="q";save();progress();
   const s=RIDDLES[ROUTE[pos].r];
-  show(`${chapterTag()}<p class="turn">${roleLine(0)}</p>
+  show(`${chapterTag()}${readerLine(false)}
   <h2>${s.title}</h2><p class="msg">${s.text}</p>${s.extra||""}
   ${answersHTML(s.answers)}
-  <p class="small">${roleLine(1)}</p>
   <div class="hint" id="hintZone">${usedHint?`<div class="hint-text"><small>Indice</small>${s.hint}</div>`:`<button class="hint-btn" id="hintBtn" type="button">Besoin d'un indice ?</button><p class="small">Un indice coûte une question bonus.</p>`}</div>
-  ${rolesMini()}`);
+  ${nextReader()}`);
   page.querySelectorAll(".ans").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
   const hb=document.getElementById("hintBtn");
   if(hb)hb.onclick=()=>{usedHint=true;save();document.getElementById("hintZone").innerHTML=`<div class="hint-text"><small>Indice</small>${s.hint}</div><p class="small">Après la bonne réponse, il faudra répondre à une question bonus.</p>`;};
@@ -407,7 +422,7 @@ function reveal(){
   show(`<div class="stamp ok">Très bien !</div>
   <div class="hide-box"><small>${last?"La grande boîte est…":"La cachette est…"}</small>${esc(s.hide)}</div>
   <div class="find"><small>Dans la cachette</small>${st.find}</div>
-  <p class="small">${roleLine(2)}<br>${roleLine(3)}</p>
+  <p class="note">Toute la bande part chercher ensemble !</p>
   <button class="big" id="next" type="button">${last?"On a tout trouvé !":"Trouvé ! Page suivante"}</button>`);
   document.getElementById("next").onclick=()=>{pos++;usedHint=false;phase="q";save();go();};
 }
@@ -430,7 +445,7 @@ function mission(){
   <h2>${M.title}</h2>
   <p class="story">« ${M.story} »</p>
   <ol class="todo">${M.todo.map(t=>`<li>${t}</li>`).join("")}</ol>
-  ${rolesFull(true)}
+  ${readerLine(true)}
   <div class="timer"><span class="clock" id="clock">${fmt(M.min*60)}</span><button class="big soft" id="tStart" type="button">Lancer le chrono</button></div>
   <p class="small" id="tMsg">Le chrono est juste là pour encourager. Personne ne perd !</p>
   <div class="row"><button class="big green" id="done" type="button">Mission accomplie !</button><button class="big soft" id="more" type="button">Besoin d'un peu plus de temps ?</button></div>
@@ -469,7 +484,8 @@ function surprise(){
   phase="surprise";save();progress();document.getElementById("stepLabel").textContent="Surprise !";yay();
   show(`${BOX}${ART[4]}<h2>La surprise d'Anatole</h2>
   <p class="msg">Ouvrez la grande boîte : chacun y trouve son propre set LEGO, à emporter à la maison !</p>
-  <ul class="gifts">${[0,1,2,3].map(j=>`<li style="--r:${[-1,1,-.5,.8][j]}deg">Un set LEGO pour ${nameOf(j)}</li>`).join("")}</ul>
+  <ul class="gifts">${[...Array(band.n).keys()].map(j=>`<li style="--r:${[-1,1,-.5,.8][j]}deg">Un set LEGO pour ${nameOf(j)}</li>`).join("")}</ul>
+  <div class="find library"><small>Et à côté… la bibliothèque d'Anatole !</small>Pour ${nameOf(band.bday)}, qui fête son anniversaire : les livres d'Anatole et un jeu. Anatole les offre pour dire merci à toute la bande.</div>
   <p class="note">Joyeux anniversaire !</p>
   <button class="big red" id="again" type="button">Recommencer la quête</button>`);
   document.getElementById("again").onclick=()=>{const b=document.getElementById("again");b.textContent="Sûr ? Appuyez encore pour tout recommencer";b.onclick=()=>{resetProgress();intro();};};
@@ -483,7 +499,7 @@ function parentPanel(){
   show(`<h2>Mode parent</h2>
   <p class="small">Tout est enregistré sur cet appareil uniquement.</p>
   <h3 class="sub">La bande</h3>
-  <div class="parent">${[0,1,2,3].map(j=>`<div><label for="n${j}">Enfant ${j+1}</label><input id="n${j}" value="${esc(names[j])}" autocomplete="off"></div>`).join("")}</div>
+  ${bandForm()}
   <h3 class="sub">Les cachettes</h3>
   <div class="parent">${steps}</div>
   <h3 class="sub">La voix d'Anatole</h3>
@@ -506,9 +522,8 @@ function parentPanel(){
     if(np&&!/^\d{4}$/.test(np)){document.getElementById("err").textContent="Le code doit avoir 4 chiffres.";return;}
     document.getElementById("err").textContent="";
     if(np){pin=np;lsSet(K_PIN,pin);document.getElementById("np").value="";}
-    names=[0,1,2,3].map(j=>document.getElementById("n"+j).value.trim());
     RIDDLE_IDS.forEach(id=>{const v=document.getElementById("h_"+id).value.trim();if(v)RIDDLES[id].hide=v});
-    const ok=saveHides()&&lsSet(K_NAMES,names);
+    const ok=saveHides()&bandRead();
     document.getElementById("saved").textContent=ok?"Enregistré.":"Gardé pour cette séance (l'appareil ne permet pas l'enregistrement).";
   };
   if(VOICE.ok){
@@ -517,6 +532,7 @@ function parentPanel(){
     vn.onchange=vr.oninput=vp.oninput=apply;
     document.getElementById("vTest").onclick=()=>{apply();try{speechSynthesis.cancel();}catch(e){}setTimeout(()=>{const u=new SpeechSynthesisUtterance("Bonjour la bande ! C'est moi, Anatole. Oh non, encore une catastrophe !");u.lang="fr-FR";try{if(VOICE.v)u.voice=VOICE.v;}catch(e){}u.rate=VOICE.cfg.rate;u.pitch=VOICE.cfg.pitch;speechSynthesis.speak(u);},120);};
   }
+  bandWire();
   document.getElementById("back").onclick=()=>resume();
   const rb=document.getElementById("reset");
   rb.onclick=()=>{rb.textContent="Sûr ? Appuyez encore pour remettre à zéro";rb.onclick=()=>{resetProgress();intro();};};

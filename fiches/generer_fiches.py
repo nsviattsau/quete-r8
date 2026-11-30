@@ -89,7 +89,7 @@ ROWS=[  # page, énigme, réponse, contenu, cachette par défaut
  (15,"Le compte à rebours","2","Пакетик №2 ракеты","Tiroir de la cuisine"),
  (16,"Le mot mélangé","FUSÉE","Инструкция ракеты","Derrière la porte du salon"),
  (17,"СТРОЙКА 4 · La fusée (LEGO 11037)","—","—","—"),
- (18,"La dernière page","L'âge","Подарки (наборы LEGO)","La grande boîte, salon"),
+ (18,"La dernière page","L'âge","LEGO каждому + книги и игра имениннику","La grande boîte, salon"),
 ]
 rows="".join(f'<tr class="{"m" if r[2]=="—" else ""}"><td>{r[0]}</td><td>{html.escape(r[1])}</td><td>{html.escape(r[2])}</td><td>{html.escape(r[3])}</td><td>{html.escape(r[4])}</td><td class="box"></td></tr>' for r in ROWS)
 LABELS=["Sac n°1 · Le tout-terrain","Sac n°2 · Le tout-terrain","Notice du tout-terrain · morceau 1","Notice du tout-terrain · morceau 2",
@@ -129,7 +129,7 @@ ul,ol{{margin:1mm 0 2mm;padding-left:5mm}} li{{margin:.6mm 0}}
 <li>По инструкции разложите детали каждой модели по пакетикам (внедорожник и ракета — на 2 пакетика, астронавт — 1). Наклейте этикетки со страницы 3.</li>
 <li><b>Мост Леонардо:</b> распечатайте схему с картинками (davinci_bridge.pdf, Washoe County Library, ссылка в README) — дети смотрят на картинки. 18 дощечек Капла пометьте цветными наклейками как на схеме: красные, жёлтые, зелёные, оранжевые. До игры сделайте сами <b>шаги 1–4</b> (это «fondations» Анатоля) и разберите обратно стопкой рядом — или оставьте собранными. Карточку на французском (стр. 2) разрежьте пополам: шаги 5–7 и 8–10. Обязательно соберите мост целиком один раз заранее.</li>
 <li><b>Картонная дорога</b> (стр. 4): наклейте две полоски на картон и соедините скотчем.</li>
-<li>Коробка «La boîte d'Anatole» для находок, подарочные наборы LEGO в «grande boîte».</li>
+<li>Коробка «La boîte d'Anatole» для находок. В «grande boîte» — наборы LEGO для каждого ребёнка, рядом отдельно «bibliothèque d'Anatole»: книги и игра для именинника.</li>
 </ul>
 </section>
 
