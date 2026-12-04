@@ -85,11 +85,12 @@ ROWS=[  # page, énigme, réponse, contenu, cachette par défaut
  (11,"Qui vit dans la rivière ?","Le poisson","Карточка моста, часть 2","Derrière un rideau"),
  (12,"Les piliers du pont","4","Картонная дорога","Sous le lit d'un enfant"),
  (13,"СТРОЙКА 3 · Le pont de Léonard (Kapla)","—","—","—"),
- (14,"Le calcul de roues","12","Пакетик №1 ракеты","Placard de la cuisine"),
- (15,"Le compte à rebours","2","Пакетик №2 ракеты","Tiroir de la cuisine"),
- (16,"Le mot mélangé","FUSÉE","Инструкция ракеты","Derrière la porte du salon"),
+ (14,"Le garage de la base","2 voitures","Пакетик №1 ракеты","Placard de la cuisine"),
+ (15,"Les étoiles d'Anatole (1, 2, 4, 7, 11, ?)","16","Пакетик №2 ракеты","Tiroir de la cuisine"),
+ (16,"Le mot mélangé","DÉCOLLAGE","Инструкция ракеты","Derrière la porte du salon"),
  (17,"СТРОЙКА 4 · La fusée (LEGO 11037)","—","—","—"),
- (18,"La dernière page","L'âge","LEGO каждому + книги и игра имениннику","La grande boîte, salon"),
+ (18,"La dernière page","L'âge","LEGO каждому + записка Анатоля","La grande boîte, salon"),
+ (19,"La bibliothèque secrète","Le livre","Книги Анатоля и игра для именинника","Armoire de la chambre"),
 ]
 rows="".join(f'<tr class="{"m" if r[2]=="—" else ""}"><td>{r[0]}</td><td>{html.escape(r[1])}</td><td>{html.escape(r[2])}</td><td>{html.escape(r[3])}</td><td>{html.escape(r[4])}</td><td class="box"></td></tr>' for r in ROWS)
 LABELS=["Sac n°1 · Le tout-terrain","Sac n°2 · Le tout-terrain","Notice du tout-terrain · morceau 1","Notice du tout-terrain · morceau 2",

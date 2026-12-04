@@ -124,7 +124,7 @@ button{font:inherit;cursor:pointer}
     <div class="head-right"><div class="step" id="stepLabel"></div><button class="voice" id="voiceBtn" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="voiceLbl">Écouter Anatole</span></button></div>
   </header>
   <div class="ruler" aria-hidden="true"><i id="bar"></i></div>
-  <div class="ruler-label" id="barLabel">Énigmes : 0 / 14 · Constructions : 0 / 4</div>
+  <div class="ruler-label" id="barLabel">Énigmes : 0 / 15 · Constructions : 0 / 4</div>
   <main class="page" id="page" aria-live="polite"></main>
   <button class="link" id="parentBtn" type="button">Mode parent</button>
 </div>
@@ -191,18 +191,21 @@ const RIDDLES={
  arches:{title:"Les piliers du pont", text:"Un pont a 5 piliers sur une ligne. Entre deux piliers, il y a une arche. Combien d'arches a le pont ?",
   answers:["4","5","6"], ok:0, hide:"Sous le lit d'Anatole (le lit d'un enfant)",
   hint:"Dessinez 5 traits debout et comptez les espaces entre eux."},
- roues:{title:"Le calcul de roues", text:"Anatole veut construire 3 voitures. Chaque voiture a 4 roues. Combien de roues lui faut-il ?",
-  answers:["7","10","12"], ok:2, hide:"Dans le placard de la cuisine, en bas",
-  hint:"Dessinez 3 voitures et comptez leurs roues : 4 + 4 + 4."},
- compte:{title:"Le compte à rebours", text:"Pour le décollage, Anatole compte de 2 en 2 : 10, 8, 6, 4… Quel nombre vient ensuite ?",
-  answers:["3","2","0"], ok:1, hide:"Dans un tiroir de la cuisine",
-  hint:"À chaque fois, on enlève 2."},
- fusee:{title:"Le mot mélangé", text:"Les lettres du dernier mot se sont mélangées : <b>S · É · U · F · E</b>. Remettez-les dans l'ordre !",
-  answers:["FUSÉE","FUMÉE","MUSÉE"], ok:0, hide:"Derrière la porte du salon",
-  hint:"Ça part dans l'espace avec un grand bruit de feu."},
+ roues:{title:"Le garage de la base", text:"Dans le garage de la base de lancement, il y a des vélos et des voitures. Anatole compte 3 véhicules et 10 roues en tout. Combien y a-t-il de voitures ?",
+  answers:["1","2","3"], ok:1, hide:"Dans le placard de la cuisine, en bas",
+  hint:"Essayez avec 3 vélos : ça fait 6 roues. Il en manque 4… Chaque fois qu'on change un vélo en voiture, on gagne 2 roues."},
+ compte:{title:"Les étoiles d'Anatole", text:"Par le hublot, Anatole compte les étoiles qui s'allument : 1, 2, 4, 7, 11… Combien d'étoiles comptera-t-il ensuite ?",
+  answers:["15","16","18"], ok:1, hide:"Dans un tiroir de la cuisine",
+  hint:"Regardez de combien on avance à chaque fois : +1, puis +2, puis +3…"},
+ fusee:{title:"Le mot mélangé", text:"Les lettres du mot le plus important de la journée se sont mélangées : <b>L · A · D · É · G · C · O · L · E</b>. Quel est ce mot ?",
+  answers:["COLLÈGE","DÉCOLLAGE","ESCALADE"], ok:1, hide:"Derrière la porte du salon",
+  hint:"Comptez les lettres : il en faut 9. Et ça arrive juste après « 3, 2, 1… » !"},
  age:{title:"La dernière page", text:"« Je monte, je monte et je ne redescends jamais. Aujourd'hui, c'est ma fête ! » Qui suis-je ?",
   answers:["L'âge","La fusée","L'ascenseur"], ok:0, hide:"La grande boîte finale, dans le salon",
-  hint:"Ça se compte en années. Le jour de l'anniversaire, on a un an de plus !"}
+  hint:"Ça se compte en années. Le jour de l'anniversaire, on a un an de plus !"},
+ livre:{title:"La bibliothèque secrète", text:"Dans la grande boîte, il y a aussi un mot d'Anatole : « Merci, la bande ! Pour {bday}, qui fête son anniversaire, j'ai caché ma bibliothèque secrète. Pour la trouver, devinez : je n'ai pas de bouche, mais je raconte des histoires. J'ai un dos, mais pas de jambes. On m'ouvre, mais je ne suis pas une porte. Qui suis-je ? »",
+  answers:["Le cahier","Le livre","Le placard"], ok:1, hide:"Dans l'armoire de la chambre",
+  hint:"Anatole en a plein, avec ses aventures dedans. Son dos, c'est la tranche qu'on voit sur l'étagère."}
 };
 /* Question bonus : obligatoire quand on a pris un indice. */
 const BONUS=[
@@ -252,7 +255,8 @@ const ROUTE=[
  {c:3,r:"compte",find:"Le sac n°2 de la fusée"},
  {c:3,r:"fusee",find:"La notice de la fusée"},
  {c:3,m:3},
- {c:4,r:"age",find:"Les cadeaux… et la bibliothèque d'Anatole !"}
+ {c:4,r:"age",find:"Un set LEGO pour chaque membre de la bande… et un mot d'Anatole !"},
+ {c:4,r:"livre",find:"La bibliothèque d'Anatole : les livres et un jeu pour {bday} !"}
 ];
 const RIDDLE_IDS=ROUTE.filter(x=>x.r).map(x=>x.r);
 const ROLES=[
@@ -409,7 +413,7 @@ function question(){
   phase="q";save();progress();
   const s=RIDDLES[ROUTE[pos].r];
   show(`${chapterTag()}${readerLine(false)}
-  <h2>${s.title}</h2><p class="msg">${s.text}</p>${s.extra||""}
+  <h2>${s.title}</h2><p class="msg">${s.text.replace("{bday}",nameOf(band.bday))}</p>${s.extra||""}
   ${answersHTML(s.answers)}
   <div class="hint" id="hintZone">${usedHint?`<div class="hint-text"><small>Indice</small>${s.hint}</div>`:`<button class="hint-btn" id="hintBtn" type="button">Besoin d'un indice ?</button><p class="small">Un indice coûte une question bonus.</p>`}</div>
   ${nextReader()}`);
@@ -441,8 +445,8 @@ function reveal(){
   phase="reveal";save();progress();
   const st=ROUTE[pos], s=RIDDLES[st.r], last=pos===ROUTE.length-1;
   show(`<div class="stamp ok">Très bien !</div>
-  <div class="hide-box"><small>${last?"La grande boîte est…":"La cachette est…"}</small>${esc(s.hide)}</div>
-  <div class="find"><small>Dans la cachette</small>${st.find}</div>
+  <div class="hide-box"><small>${st.r==="age"?"La grande boîte est…":st.r==="livre"?"La bibliothèque secrète est…":"La cachette est…"}</small>${esc(s.hide)}</div>
+  <div class="find"><small>Dans la cachette</small>${st.find.replace("{bday}",nameOf(band.bday))}</div>
   <p class="note">Toute la bande part chercher ensemble !</p>
   <button class="big" id="next" type="button">${last?"On a tout trouvé !":"Trouvé ! Page suivante"}</button>`);
   document.getElementById("next").onclick=()=>{pos++;usedHint=false;phase="q";save();go();};
@@ -505,7 +509,7 @@ function surprise(){
   show(`${BOX}${ART[4]}<h2>La surprise d'Anatole</h2>
   <p class="msg">Ouvrez la grande boîte : chacun y trouve son propre set LEGO, à emporter à la maison !</p>
   <ul class="gifts">${[...Array(band.n).keys()].map(j=>`<li style="--r:${[-1,1,-.5,.8][j]}deg">Un set LEGO pour ${nameOf(j)}</li>`).join("")}</ul>
-  <div class="find library"><small>Et à côté… la bibliothèque d'Anatole !</small>Pour ${nameOf(band.bday)}, qui fête son anniversaire : les livres d'Anatole et un jeu. Anatole les offre pour dire merci à toute la bande.</div>
+  <div class="find library"><small>Et la bibliothèque secrète d'Anatole…</small>Pour ${nameOf(band.bday)}, qui fête son anniversaire : les livres d'Anatole et un jeu. Anatole les offre pour dire merci à toute la bande.</div>
   <p class="note">Joyeux anniversaire !</p>
   <button class="big red" id="again" type="button">Recommencer la quête</button>`);
   document.getElementById("again").onclick=()=>{const b=document.getElementById("again");b.textContent="Sûr ? Appuyez encore pour tout recommencer";b.onclick=()=>{resetProgress();intro();};};
@@ -515,7 +519,7 @@ function surprise(){
 function parent(){if(!pin)return parentPanel();pinCheck("Mode parent","Réservé aux adultes : tapez le code secret.",parentPanel,()=>resume());}
 function parentPanel(){
   stopTimer();document.getElementById("stepLabel").textContent="Mode parent";
-  const steps=ROUTE.map((st,n)=>st.r?`<div><label for="h_${st.r}">Page ${n+1} · ${RIDDLES[st.r].title}<br><span class="contains">Contient : ${st.find}</span></label><input id="h_${st.r}" value="${esc(RIDDLES[st.r].hide)}"></div>`:`<p class="small"><b>Page ${n+1} · Construction : ${MISSIONS[st.m].title}</b></p>`).join("");
+  const steps=ROUTE.map((st,n)=>st.r?`<div><label for="h_${st.r}">Page ${n+1} · ${RIDDLES[st.r].title}<br><span class="contains">Contient : ${st.find.replace("{bday}",nameOf(band.bday))}</span></label><input id="h_${st.r}" value="${esc(RIDDLES[st.r].hide)}"></div>`:`<p class="small"><b>Page ${n+1} · Construction : ${MISSIONS[st.m].title}</b></p>`).join("");
   show(`<h2>Mode parent</h2>
   <p class="small">Tout est enregistré sur cet appareil uniquement.</p>
   <h3 class="sub">La bande</h3>
