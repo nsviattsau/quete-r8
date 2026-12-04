@@ -441,11 +441,10 @@ function fmt(s){const m=Math.floor(s/60),r=s%60;return m+":"+String(r).padStart(
 function mission(){
   phase="mission";save();progress();
   const k=ROUTE[pos].m, M=MISSIONS[k];
-  show(`${chapterTag()}<div class="mission-tag">Construction ${k+1} / ${MISSIONS.length}</div>
+  show(`${chapterTag()}${readerLine(true)}<div class="mission-tag">Construction ${k+1} / ${MISSIONS.length}</div>
   <h2>${M.title}</h2>
   <p class="story">« ${M.story} »</p>
   <ol class="todo">${M.todo.map(t=>`<li>${t}</li>`).join("")}</ol>
-  ${readerLine(true)}
   <div class="timer"><span class="clock" id="clock">${fmt(M.min*60)}</span><button class="big soft" id="tStart" type="button">Lancer le chrono</button></div>
   <p class="small" id="tMsg">Le chrono est juste là pour encourager. Personne ne perd !</p>
   <div class="row"><button class="big green" id="done" type="button">Mission accomplie !</button><button class="big soft" id="more" type="button">Besoin d'un peu plus de temps ?</button></div>
