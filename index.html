@@ -40,6 +40,8 @@ h1{font-size:clamp(32px,8vw,44px)} h2{font-size:clamp(28px,7vw,38px)}
 .pair{display:inline-flex;font-family:var(--hand);font-size:clamp(38px,11vw,52px);color:var(--ink);line-height:1}
 .pair span:last-child{transform:scaleX(-1);display:inline-block}
 .pair.q{color:var(--red)}
+.mfig{width:clamp(56px,15vw,72px);height:auto;background:#fff;border-radius:4px}
+.ans .mfig{width:56px}
 .answers{display:grid;gap:10px}
 button{font:inherit;cursor:pointer}
 .ans{background:#fffdf6e6;color:var(--pencil);border:2px solid var(--ink);border-radius:14px 10px 16px 9px;padding:12px 16px;text-align:left;font-size:20px;display:flex;align-items:center;gap:12px;min-height:56px;box-shadow:3px 3px 0 var(--seyes-strong)}
@@ -137,6 +139,25 @@ const STAR=`<svg class="doodle" viewBox="0 0 140 130" aria-hidden="true"><path d
 
 const pair=(d,q)=>`<span class="pair${q?' q':''}"><span>${d}</span><span>${d}</span></span>`;
 
+/* Chiffres en miroir dessinés sur quadrillage (2 × 2 carreaux) : le chiffre à droite, son reflet à gauche. */
+const MIRROR={
+ 0:[[0,0,2,0],[2,0,2,2],[2,2,0,2],[0,2,0,0],[1,0,1,2]],
+ 1:[[0,0,0,2],[2,0,2,2],[0,0,1,1],[2,0,1,1]],
+ 2:[[0,0,2,0],[0,0,0,1],[2,0,2,1],[0,1,1,2],[2,1,1,2],[0,2,2,2]],
+ 3:[[0,0,2,0],[0,0,1,1],[2,0,1,1],[0,1,2,1],[0,1,1,2],[2,1,1,2]],
+ 4:[[0,0,0,2],[2,0,2,2],[0,1,2,1],[1,0,1,1]],
+ 5:[[0,0,2,0],[1,0,1,1],[0,1,2,1],[0,1,0,2],[2,1,2,2],[0,2,2,2]],
+ 6:[[0,1,1,0],[1,0,2,1],[0,1,2,1],[0,1,0,2],[2,1,2,2],[0,2,2,2],[1,1,1,2]],
+ 7:[[0,0,2,0],[0,0,1,1],[2,0,1,1],[1,1,1,2]],
+ 8:[[0,0,2,0],[2,0,2,2],[2,2,0,2],[0,2,0,0],[1,0,1,2],[0,1,2,1]],
+ 9:[[0,0,2,0],[0,0,0,1],[2,0,2,1],[1,0,1,1],[0,1,2,1],[0,1,1,2],[2,1,1,2]]
+};
+function fig(n){
+  const grid=[0.5,1,1.5,2,2.5,3].map(v=>`<line x1="${v}" y1="0" x2="${v}" y2="3"/><line x1="0" y1="${v}" x2="3" y2="${v}"/>`).join("");
+  const body=n==="?"?`<text x="1.5" y="2.05" text-anchor="middle" font-size="1.6" fill="#d1283a" stroke="none" font-family="Gochi Hand, cursive">?</text>`
+    :MIRROR[n].map(([a,b,c,d])=>`<line x1="${a+.5}" y1="${b+.5}" x2="${c+.5}" y2="${d+.5}"/>`).join("");
+  return `<svg class="mfig" viewBox="0 0 3 3" aria-hidden="true"><g stroke="#b9cbe8" stroke-width=".04">${grid}</g><g stroke="#1d3a8a" stroke-width=".11" stroke-linecap="round" fill="none">${body}</g></svg>`;
+}
 /* Énigmes (id stable : les cachettes sont enregistrées par id). */
 const RIDDLES={
  secret:{title:"Le mot secret", text:"Pour que personne ne lise son carnet, Anatole écrit en chiffres : A = 1, B = 2, C = 3… Quel mot a-t-il écrit ?",
@@ -152,9 +173,9 @@ const RIDDLES={
   answers:["La rouge","La bleue","La verte"], ok:1, hide:"Sous le tapis de l'entrée",
   hint:"Dessinez trois carrés sur une ligne et coloriez-les en suivant la phrase."},
  miroir:{title:"Les chiffres à l'envers", text:"Anatole a écrit chaque chiffre deux fois : une fois à l'endroit, une fois dans le miroir. Quel dessin vient ensuite ?",
-  extra:`<div class="mirror">${pair(1)}${pair(2)}${pair(3)}${pair(4)}${pair('?',true)}</div>`,
-  answers:[pair(6),pair(5),pair(8)], ok:1, hide:"Sous la nappe de la table",
-  hint:"Cachez la moitié droite de chaque dessin avec votre main. Que voyez-vous : 1, 2, 3, 4… ?"},
+  extra:`<div class="mirror">${[0,1,2,3,4].map(fig).join("")}${fig("?")}</div>`,
+  answers:[fig(6),fig(5),fig(9)], ok:1, hide:"Sous la nappe de la table",
+  hint:"Cachez la moitié gauche de chaque dessin avec votre main. Le premier dessin, c'est 0. Et ensuite : 1, 2, 3, 4… ?"},
  engrenage:{title:"L'invention", text:"Dans la boîte d'Anatole, il manque une pièce : « J'ai des dents, mais je ne mords pas. Je fais tourner mes voisines. » Qu'est-ce que c'est ?",
   answers:["Le peigne","L'engrenage","La fusée"], ok:1, hide:"Dans la salle de bain, près des serviettes",
   hint:"On en trouve dans les montres, les vélos et les machines. C'est une petite roue."},
@@ -548,7 +569,7 @@ function pageText(){
   const parts=[];
   page.querySelectorAll("h1,h2,.stamp,.story,.msg,.code,.note,.hide-box,.find,.todo li,.ans,.hint-text,.launch").forEach(el=>{
     if(el.closest(".parent")||el.closest(".roles"))return;
-    if(el.classList.contains("ans")){const L=el.querySelector("b").textContent, t=el.querySelector("span");parts.push(t.querySelector(".pair")?`Réponse ${L}.`:`Réponse ${L} : ${t.textContent}.`);return;}
+    if(el.classList.contains("ans")){const L=el.querySelector("b").textContent, t=el.querySelector("span");parts.push(t.querySelector(".pair,svg")?`Réponse ${L}.`:`Réponse ${L} : ${t.textContent}.`);return;}
     if(el.classList.contains("hide-box")||el.classList.contains("find")||el.classList.contains("hint-text")){const sm=el.querySelector("small");parts.push((sm?sm.textContent+" ":"")+[...el.childNodes].filter(n=>n!==sm).map(n=>n.textContent).join(" "));return;}
     parts.push(el.textContent.replace(/[«»]/g,"").replace(/\s+/g," ").trim());
   });
