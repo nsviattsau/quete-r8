@@ -100,6 +100,7 @@ button{font:inherit;cursor:pointer}
 .role .rn{display:block;font-family:var(--hand);font-size:22px;color:var(--ink);line-height:1.1}
 .role .rj{display:block}
 .find.library{border-color:var(--red);background:#fff4c4}.find.library small{color:var(--red)}
+.cipher{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-family:var(--hand);font-size:clamp(26px,7vw,36px);letter-spacing:.14em;color:var(--ink);background:#fff;border:2px dashed var(--seyes-strong);border-radius:10px;padding:10px 12px}
 .contains{font-size:14px;color:var(--green)}
 .launch{font-family:var(--hand);font-size:clamp(36px,10vw,56px);color:var(--red);text-align:center}
 .chap-row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:-6px}
@@ -124,7 +125,7 @@ button{font:inherit;cursor:pointer}
     <div class="head-right"><div class="step" id="stepLabel"></div><button class="voice" id="voiceBtn" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="voiceLbl">Écouter Anatole</span></button></div>
   </header>
   <div class="ruler" aria-hidden="true"><i id="bar"></i></div>
-  <div class="ruler-label" id="barLabel">Énigmes : 0 / 15 · Constructions : 0 / 5</div>
+  <div class="ruler-label" id="barLabel">Énigmes : 0 / 13 · Constructions : 0 / 3</div>
   <main class="page" id="page" aria-live="polite"></main>
   <button class="link" id="parentBtn" type="button">Mode parent</button>
 </div>
@@ -172,6 +173,9 @@ const RIDDLES={
  garage:{title:"Le garage d'Anatole", text:"Anatole range 3 voitures sur une ligne. La rouge est à gauche de la bleue. La verte est à droite de la bleue. Quelle voiture est au milieu ?",
   answers:["La rouge","La bleue","La verte"], ok:1, hide:"Sous le tapis de l'entrée",
   hint:"Dessinez trois carrés sur une ligne et coloriez-les en suivant la phrase."},
+ lettren:{title:"La devinette de la nuit", text:"« Je commence la nuit et je finis le matin. » Qui suis-je ?",
+  answers:["La lune","La lettre N","Le rêve"], ok:1, hide:"Sous le paillasson de la porte d'entrée",
+  hint:"Regardez bien comment s'écrivent les mots « nuit » et « matin » : première et dernière lettre…"},
  miroir:{title:"Les chiffres à l'envers", text:"Anatole a écrit chaque chiffre deux fois : une fois à l'endroit, une fois dans le miroir. Quel dessin vient ensuite ?",
   extra:`<div class="mirror">${[0,1,2,3,4].map(fig).join("")}${fig("?")}</div>`,
   answers:[fig(6),fig(5),fig(9)], ok:1, hide:"Sous la nappe de la table",
@@ -179,9 +183,6 @@ const RIDDLES={
  engrenage:{title:"L'invention", text:"Dans la boîte d'Anatole, il manque une pièce : « J'ai des dents, mais je ne mords pas. Je fais tourner mes voisines. » Qu'est-ce que c'est ?",
   answers:["Le peigne","L'engrenage","La fusée"], ok:1, hide:"Dans la salle de bain, près des serviettes",
   hint:"On en trouve dans les montres, les vélos et les machines. C'est une petite roue."},
- saturne:{title:"La planète au chapeau", text:"« J'ai des anneaux, mais je n'en porte à aucun doigt. Je suis une planète. » Qui suis-je ?",
-  answers:["Mars","Saturne","La Terre"], ok:1, hide:"Dans le panier à linge",
-  hint:"Ses anneaux sont faits de glace et de cailloux. Son nom commence par un S."},
  jours:{title:"Encore des lettres !", text:"Sur la page suivante, une autre suite. Quelle lettre manque ?",
   extra:`<div class="code">L M M J V S ?</div>`, answers:["T","S","D"], ok:2, hide:"Dans la boîte à jouets de la chambre",
   hint:"Pensez à l'école : on y va le Lundi, le Mardi… C'est la semaine !"},
@@ -191,21 +192,15 @@ const RIDDLES={
  arches:{title:"Les piliers du pont", text:"Un pont a 5 piliers sur une ligne. Entre deux piliers, il y a une arche. Combien d'arches a le pont ?",
   answers:["4","5","6"], ok:0, hide:"Sous le lit d'Anatole (le lit d'un enfant)",
   hint:"Dessinez 5 traits debout et comptez les espaces entre eux."},
- roues:{title:"Le garage de la base", text:"Dans le garage de la base de lancement, il y a des vélos et des voitures. Anatole compte 3 véhicules et 10 roues en tout. Combien y a-t-il de voitures ?",
+ roues:{title:"Le garage du chantier", text:"Dans le garage du chantier, il y a des vélos et des voitures. Anatole compte 3 véhicules et 10 roues en tout. Combien y a-t-il de voitures ?",
   answers:["1","2","3"], ok:1, hide:"Dans le placard de la cuisine, en bas",
   hint:"Essayez avec 3 vélos : ça fait 6 roues. Il en manque 4… Chaque fois qu'on change un vélo en voiture, on gagne 2 roues."},
- compte:{title:"Les étoiles d'Anatole", text:"Par le hublot, Anatole compte les étoiles qui s'allument : 1, 2, 4, 7, 11… Combien d'étoiles comptera-t-il ensuite ?",
+ compte:{title:"Les camions du chantier", text:"Sur le chantier, Anatole compte les camions qui arrivent : 1, puis 2, puis 4, puis 7, puis 11… Combien de camions arriveront ensuite ?",
   answers:["15","16","18"], ok:1, hide:"Dans un tiroir de la cuisine",
   hint:"Regardez de combien on avance à chaque fois : +1, puis +2, puis +3…"},
- fusee:{title:"Le mot mélangé", text:"Les lettres du mot le plus important de la journée se sont mélangées : <b>L · A · D · É · G · C · O · L · E</b>. Quel est ce mot ?",
-  answers:["COLLÈGE","DÉCOLLAGE","ESCALADE"], ok:1, hide:"Derrière la porte du salon",
-  hint:"Comptez les lettres : il en faut 9. Et ça arrive juste après « 3, 2, 1… » !"},
  age:{title:"La dernière page", text:"« Je monte, je monte et je ne redescends jamais. Aujourd'hui, c'est ma fête ! » Qui suis-je ?",
-  answers:["L'âge","La fusée","L'ascenseur"], ok:0, hide:"La grande boîte finale, dans le salon",
-  hint:"Ça se compte en années. Le jour de l'anniversaire, on a un an de plus !"},
- livre:{title:"La bibliothèque secrète", text:"Dans la grande boîte, il y a aussi un mot d'Anatole : « Merci, la bande ! Pour {bday}, qui fête son anniversaire, j'ai caché ma bibliothèque secrète. Pour la trouver, devinez : je n'ai pas de bouche, mais je raconte des histoires. J'ai un dos, mais pas de jambes. On m'ouvre, mais je ne suis pas une porte. Qui suis-je ? »",
-  answers:["Le cahier","Le livre","Le placard"], ok:1, hide:"Dans l'armoire de la chambre",
-  hint:"Anatole en a plein, avec ses aventures dedans. Son dos, c'est la tranche qu'on voit sur l'étagère."}
+  answers:["L'âge","La fusée","L'ascenseur"], ok:0, hide:"Dans un tiroir du bureau",
+  hint:"Ça se compte en années. Le jour de l'anniversaire, on a un an de plus !"}
 };
 /* Question bonus : obligatoire quand on a pris un indice. */
 const BONUS=[
@@ -220,47 +215,38 @@ const BONUS=[
 ];
 const OOPS=["Oh non, encore une catastrophe !","Patatras ! La boîte est tombée !","Oups ! Le carnet a pris l'eau !","Badaboum ! Tout s'est renversé !"];
 
-/* Missions de construction : LEGO Technic 42233 (camion-benne + pelleteuse), LEGO Classic 11037, Kapla. */
+/* Missions de construction : LEGO Technic 42233 (camion-benne, pelleteuse) et pont de Léonard en Kapla. */
 const MISSIONS=[
- {title:"Le camion-benne", min:5, story:"Pour emporter les pièces de ma fusée jusqu'à la base de lancement, il me faut un camion-benne. Mais il est en morceaux !",
-  todo:["Ouvrez le sac du camion-benne.","Suivez la notice et construisez le camion ensemble. Chacun pose des pièces à son tour !","Vérifiez que la benne bascule et que les roues tournent.","Gardez bien le camion : il devra traverser le pont !"],
+ {title:"Le camion-benne", min:5, story:"Pour transporter le Projet X, il me faut un camion-benne. Mais il est en morceaux !",
+  todo:["Ouvrez les 3 sacs du camion-benne.","Suivez la notice et construisez le camion ensemble. Chacun pose des pièces à son tour !","Vérifiez que la benne bascule et que les roues tournent.","Gardez bien le camion : il devra traverser le pont !"],
   check:"L'adulte vérifie que le camion-benne est complet et qu'il roule."},
- {title:"La pelleteuse", min:5, story:"Il faut maintenant charger les pièces dans le camion. Pour ça, il me faut ma pelleteuse… en morceaux, elle aussi !",
-  todo:["Ouvrez le sac de la pelleteuse.","Suivez la notice et construisez la pelleteuse ensemble.","Le test : la pelleteuse dépose une petite pièce dans la benne du camion !"],
+ {title:"La pelleteuse", min:5, story:"Il faut maintenant charger le camion. Pour ça, il me faut ma pelleteuse… en morceaux, elle aussi !",
+  todo:["Ouvrez les 3 sacs de la pelleteuse.","Suivez la notice et construisez la pelleteuse ensemble.","Le test : la pelleteuse dépose une petite pièce dans la benne du camion !"],
   check:"L'adulte vérifie que la pelleteuse est complète et qu'elle a chargé le camion."},
- {title:"Le pilote", min:3, story:"Une fusée sans pilote, ça ne décolle pas ! Mon astronaute s'est complètement démonté…",
-  todo:["Ouvrez le sac de l'astronaute.","Assemblez les deux morceaux de la notice.","Construisez l'astronaute. Chacun pose au moins une pièce !"],
-  check:"L'adulte vérifie que l'astronaute est complet et que chacun a posé une pièce."},
- {title:"Le pont de Léonard", min:15, story:"Une rivière nous sépare de la base de lancement ! J'ai commencé un pont magique, sans clou et sans colle, inventé par Léonard de Vinci. Mais je n'ai pas réussi à le finir.",
-  todo:["Assemblez les deux morceaux de la fiche du pont.","Continuez le pont avec les étapes 5 à 10 : regardez les images de la grande fiche. Une personne tient le pont à plat, une autre pose les planches.","Faites traverser l'astronaute à pied sur le pont.","Posez la route en carton sur le pont et faites passer le camion-benne !"],
-  check:"L'adulte vérifie que le pont tient tout seul et que l'astronaute a traversé."},
- {title:"La fusée", min:3, story:"Toutes les pièces sont là ! Il ne reste plus qu'à construire le Projet X : ma fusée.",
-  todo:["Ouvrez les sacs n°1 et n°2 de la fusée.","Suivez la notice et construisez la fusée ensemble.","Posez la fusée sur la base de lancement, avec l'astronaute à côté."],
-  check:"L'adulte vérifie que la fusée est prête au décollage."}
+ {title:"Le pont de Léonard", min:15, story:"Une rivière nous sépare de la cachette du Projet X ! J'ai commencé un pont magique, sans clou et sans colle, inventé par Léonard de Vinci. Mais je n'ai pas réussi à le finir.",
+  todo:["Assemblez les deux morceaux de la fiche du pont.","Continuez le pont avec les étapes 5 à 10 : regardez les images de la grande fiche. Une personne tient le pont à plat, une autre pose les planches.","Posez la route en carton sur le pont et faites passer le camion-benne chargé !"],
+  check:"L'adulte vérifie que le pont tient tout seul et que le camion-benne a traversé."}
 ];
 /* Parcours : 4 chapitres. r = énigme (id), find = ce qu'il y a dans la cachette ; m = mission. */
-const CHAPTERS=["Le chantier","Le pilote","Le pont","La fusée","La surprise"];
+const CHAPTERS=["Le camion-benne","La pelleteuse","Le pont","Les décodeurs"];
 const ROUTE=[
- {c:0,r:"secret",find:"Le sac du camion-benne"},
- {c:0,r:"escargot",find:"La notice du camion-benne"},
+ {c:0,r:"secret",find:"Le sac n°1 du camion-benne"},
+ {c:0,r:"escargot",find:"Le sac n°2 du camion-benne"},
+ {c:0,r:"mois",find:"Le sac n°3 du camion-benne"},
+ {c:0,r:"garage",find:"La notice du camion-benne"},
  {c:0,m:0},
- {c:0,r:"mois",find:"Le sac de la pelleteuse"},
- {c:0,r:"garage",find:"La notice de la pelleteuse"},
- {c:0,m:1},
- {c:1,r:"miroir",find:"Le sac de l'astronaute"},
- {c:1,r:"engrenage",find:"La notice de l'astronaute, morceau 1"},
- {c:1,r:"saturne",find:"La notice de l'astronaute, morceau 2"},
- {c:1,m:2},
+ {c:1,r:"miroir",find:"Le sac n°1 de la pelleteuse"},
+ {c:1,r:"engrenage",find:"Le sac n°2 de la pelleteuse"},
+ {c:1,r:"roues",find:"Le sac n°3 de la pelleteuse"},
+ {c:1,r:"compte",find:"La notice de la pelleteuse"},
+ {c:1,m:1},
  {c:2,r:"jours",find:"La fiche du pont, morceau 1"},
  {c:2,r:"poisson",find:"La fiche du pont, morceau 2"},
  {c:2,r:"arches",find:"La route en carton"},
- {c:2,m:3},
- {c:3,r:"roues",find:"Le sac n°1 de la fusée"},
- {c:3,r:"compte",find:"Le sac n°2 de la fusée"},
- {c:3,r:"fusee",find:"La notice de la fusée"},
- {c:3,m:4},
- {c:4,r:"age",find:"Un set LEGO pour chaque membre de la bande… et un mot d'Anatole !"},
- {c:4,r:"livre",find:"La bibliothèque d'Anatole : les livres et un jeu pour {bday} !"}
+ {c:2,m:2},
+ {c:3,r:"lettren",find:"Le décodeur n°1 d'Anatole : la roue aux lettres noires et rouges. Gardez-le bien !"},
+ {c:3,r:"age",find:"Le décodeur n°2 : la roue aux symboles… et un papier codé d'Anatole !"},
+ {c:3,msg:true}
 ];
 const RIDDLE_IDS=ROUTE.filter(x=>x.r).map(x=>x.r);
 const ROLES=[
@@ -271,7 +257,7 @@ const ROLES=[
 ];
 
 /* Stockage local. */
-const K_HIDES="anatole-cachettes-v4", K_OLD="anatole-cachettes-v3", K_PROG="anatole-progression-v2", K_NAMES="anatole-noms-v1", K_PIN="anatole-code-v1";
+const K_HIDES="anatole-cachettes-v4", K_OLD="anatole-cachettes-v3", K_PROG="anatole-progression-v3", K_NAMES="anatole-noms-v1", K_PIN="anatole-code-v1";
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
@@ -280,6 +266,12 @@ function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
   if(!h){const old=lsGet(K_OLD,null);if(Array.isArray(old)){const ids=["secret","escargot","mois","jours","miroir","engrenage","roues","age"];h={};old.forEach((v,k)=>{if(v&&ids[k])h[ids[k]]=v});}}
   if(h&&typeof h==="object")Object.keys(h).forEach(id=>{if(RIDDLES[id]&&h[id])RIDDLES[id].hide=h[id]});
 })();
+/* Le message secret : cachette du Projet X (bibliothèque), codée avec le décodeur n°1. */
+const K_LIB="anatole-bibli-v1";
+let LIB=Object.assign({hide:"Dans l'armoire de la chambre",key:"D"},lsGet(K_LIB,{}));
+const RING="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+function encode(txt,key){const sh=(RING.indexOf(key)-RING.indexOf("A")+36)%36;
+  return txt.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim().split(" ").map(w=>[...w].map(c=>RING[(RING.indexOf(c)+sh)%36]).join(""));}
 function saveHides(){const h={};RIDDLE_IDS.forEach(id=>h[id]=RIDDLES[id].hide);return lsSet(K_HIDES,h);}
 const K_BAND="anatole-bande-v1";
 let band=lsGet(K_BAND,null);
@@ -336,11 +328,11 @@ function progress(){
 const INK='fill="none" stroke="#1d3a8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
 const ART=[
  `<svg class="art" viewBox="0 0 120 80" aria-hidden="true"><g ${INK}><path d="M14 52 L20 34 L46 30 L58 18 L88 18 L98 32 L108 36 L108 52 Z" fill="#fff4c4"/><path d="M60 22 L84 22 L90 32 L56 32 Z" fill="#dbe8fb"/><path d="M8 58 h104" stroke-dasharray="6 7" stroke-width="2"/></g><g ${INK}><circle cx="34" cy="54" r="12" fill="#fffdf6"/><circle cx="34" cy="54" r="4"/><circle cx="88" cy="54" r="12" fill="#fffdf6"/><circle cx="88" cy="54" r="4"/></g><path d="M100 26 l8 -6 M104 30 l9 -3" stroke="#d1283a" stroke-width="2.5" stroke-linecap="round"/></svg>`,
- `<svg class="art" viewBox="0 0 120 90" aria-hidden="true"><g ${INK}><rect x="40" y="44" width="40" height="34" rx="8" fill="#fffdf6"/><path d="M40 52 L26 66 M80 52 L94 66"/><circle cx="60" cy="28" r="20" fill="#fffdf6"/><path d="M46 26 q14 -12 28 0 q0 12 -14 12 q-14 0 -14 -12 Z" fill="#dbe8fb"/><rect x="52" y="56" width="16" height="10" rx="2" fill="#fff4c4"/></g><path d="M20 20 l3 6 l6 1 l-5 4 l1 6 l-5 -3 l-5 3 l1 -6 l-5 -4 l6 -1 Z" fill="#f2b632"/><circle cx="104" cy="18" r="3" fill="#d1283a"/></svg>`,
+ `<svg class="art" viewBox="0 0 130 80" aria-hidden="true"><g ${INK}><rect x="14" y="54" width="62" height="14" rx="7" fill="#fffdf6"/><circle cx="24" cy="61" r="4"/><circle cx="66" cy="61" r="4"/><path d="M22 54 V36 H54 L62 54" fill="#fff4c4"/><path d="M30 36 V44 H46 V36" fill="#dbe8fb"/><path d="M56 40 L86 18 L108 34"/><path d="M100 30 L116 40 L106 52 L96 46 Z" fill="#fff4c4"/></g><path d="M108 58 l6 4 M112 54 l7 1" stroke="#d1283a" stroke-width="2.5" stroke-linecap="round"/></svg>`,
  `<svg class="art" viewBox="0 0 130 80" aria-hidden="true"><path d="M8 66 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#5b8fd6" stroke-width="3" stroke-linecap="round"/><g ${INK} stroke-width="2.6"><path d="M10 58 L34 30 M26 52 L52 22 M44 38 L72 16 L98 30 M60 20 L86 22 M82 26 L104 52 M96 34 L120 58"/><path d="M28 38 h12 M50 24 h12 M76 22 h12 M92 32 h12" stroke="#d1283a"/></g></svg>`,
- `<svg class="art" viewBox="0 0 90 110" aria-hidden="true"><g ${INK}><path d="M45 8 C62 24 64 52 60 76 L30 76 C26 52 28 24 45 8 Z" fill="#fffdf6"/><circle cx="45" cy="42" r="8" fill="#dbe8fb"/><path d="M30 60 L16 82 L30 78 M60 60 L74 82 L60 78" fill="#fff4c4"/><path d="M38 80 q7 22 14 0" stroke="#d1283a" fill="#f2b632"/></g><text x="45" y="70" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="13" fill="#d1283a">X</text></svg>`,
- `<svg class="art" viewBox="0 0 110 90" aria-hidden="true"><g ${INK}><rect x="20" y="38" width="70" height="44" fill="#fff4c4"/><rect x="14" y="28" width="82" height="14" fill="#fffdf6"/><path d="M55 28 V82" stroke="#d1283a"/><path d="M55 28 C40 8 26 18 40 26 M55 28 C70 8 84 18 70 26" stroke="#d1283a"/></g></svg>`
+ `<svg class="art" viewBox="0 0 100 100" aria-hidden="true"><g ${INK}><circle cx="50" cy="50" r="40" fill="#fffdf6"/><circle cx="50" cy="50" r="27" fill="#fff4c4"/><circle cx="50" cy="50" r="4" fill="#1d3a8a"/></g><g font-family="Gochi Hand, cursive" font-size="11" text-anchor="middle"><text x="50" y="18" fill="#1d3a8a">A</text><text x="82" y="54" fill="#1d3a8a">B</text><text x="50" y="90" fill="#1d3a8a">C</text><text x="18" y="54" fill="#1d3a8a">D</text><text x="50" y="33" fill="#d1283a">X</text><text x="67" y="54" fill="#d1283a">Y</text><text x="50" y="74" fill="#d1283a">Z</text><text x="33" y="54" fill="#d1283a">W</text></g></svg>`
 ];
+const GIFT=`<svg class="art" viewBox="0 0 110 90" aria-hidden="true"><g ${INK}><rect x="20" y="38" width="70" height="44" fill="#fff4c4"/><rect x="14" y="28" width="82" height="14" fill="#fffdf6"/><path d="M55 28 V82" stroke="#d1283a"/><path d="M55 28 C40 8 26 18 40 26 M55 28 C70 8 84 18 70 26" stroke="#d1283a"/></g></svg>`;
 const BLOTS=[
  `<svg class="blot" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 8 C40 6 52 16 50 28 C58 34 50 50 38 48 C32 56 18 54 16 44 C4 40 8 24 18 20 C18 12 24 8 30 8 Z" fill="#1d3a8a"/><circle cx="54" cy="12" r="3" fill="#1d3a8a"/><circle cx="8" cy="52" r="2.5" fill="#1d3a8a"/></svg>`,
  `<svg class="blot" viewBox="0 0 60 60" aria-hidden="true"><path d="M26 12 C36 4 50 12 46 24 C56 28 54 44 42 44 C40 54 24 54 22 44 C10 46 6 32 16 28 C10 20 16 12 26 12 Z" fill="#1d3a8a"/><circle cx="10" cy="10" r="3" fill="#1d3a8a"/></svg>`
@@ -353,8 +345,8 @@ function intro(){
   progress();document.getElementById("stepLabel").textContent="";
   const btns=started?`<button class="big green" id="resume" type="button">Reprendre la mission (page ${Math.min(pos+1,ROUTE.length)})</button><button class="big red" id="restart" type="button">Recommencer depuis le début</button>`:`<button class="big" id="go" type="button">Ouvrir le carnet</button>`;
   show(`<div class="intro-art">${BOX}${XSTAMP}</div><h1>Au secours, la bande !</h1>
-  <p class="msg">Anatole construisait en secret une fusée pour l'anniversaire : le <b>Projet X</b>. Il a voulu bien faire… et patatras ! La boîte est tombée, et toutes les pièces se sont éparpillées dans la maison.</p>
-  <p class="msg">Heureusement, il a tout noté dans son carnet. Répondez à ses énigmes pour retrouver les sacs de pièces et les morceaux de notice, puis construisez le camion-benne et la pelleteuse, le pilote, le pont et la fusée.</p>
+  <p class="msg">Anatole préparait en secret une surprise pour l'anniversaire : le <b>Projet X</b>. Il a voulu bien faire… et patatras ! La boîte est tombée, et tout s'est éparpillé dans la maison.</p>
+  <p class="msg">Heureusement, il a tout noté dans son carnet. Répondez à ses énigmes pour retrouver les sacs de pièces et les notices, construisez le camion-benne et la pelleteuse, traversez la rivière sur le pont… puis décodez le message secret qui mène au Projet X !</p>
   <p class="note">Attention : une mauvaise réponse, et c'est la catastrophe ! On recule d'une page.</p>
   <div class="row">${btns}</div>`);
   const go=document.getElementById("go"), rs=document.getElementById("resume"), rr=document.getElementById("restart");
@@ -376,9 +368,9 @@ function rolesIntro(){
 function start(){yay();pos=0;phase="q";usedHint=false;started=true;save();go();}
 function resume(){
   if(!started)return intro();
-  switch(phase){case "bonus":return bonus();case "reveal":return reveal();case "mdone":return missionDone();case "victory":return victory();case "surprise":return surprise();default:return go();}
+  switch(phase){case "code":return codePage();case "bonus":return bonus();case "reveal":return reveal();case "mdone":return missionDone();case "victory":return victory();case "surprise":return surprise();default:return go();}
 }
-function go(){if(pos>=ROUTE.length)return victory();if(ROUTE[pos].m!=null)mission();else question();}
+function go(){if(pos>=ROUTE.length)return victory();if(ROUTE[pos].m!=null)mission();else if(ROUTE[pos].msg)codePage();else question();}
 
 /* Préparation par l'adulte : code secret + prénoms. */
 function pinInput(id){return `<input id="${id}" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">`;}
@@ -487,33 +479,45 @@ function mission(){
   document.getElementById("done").onclick=()=>pinCheck(`Construction ${k+1} : vérification`,`${M.check} Si c'est bon, l'adulte tape son code.`,()=>{pos++;phase="mdone";save();missionDone();},mission);
 }
 function missionDone(){
-  phase="mdone";save();progress();
+  phase="mdone";save();progress();fanfare();
   const k=ROUTE[pos-1].m, lastM=k===MISSIONS.length-1;
   show(`<div class="stamp mission">MISSION RÉUSSIE !</div>
-  ${lastM?`<p class="msg">La fusée est prête. Tous ensemble, comptez à voix haute et appuyez sur le bouton à « Décollage ! »</p>
-   <div class="launch" id="launch">3 · 2 · 1…</div>
-   <button class="big green" id="boom" type="button">Décollage !</button>`
-  :`<p class="msg">Bravo, la bande ! Anatole est très fier de vous.</p><p class="note">Chapitre suivant : ${CHAPTERS[ROUTE[pos].c]}</p>`}
-  <button class="big" id="next" type="button" ${lastM?"hidden":""}>Page suivante</button>`);
-  if(!lastM)fanfare();
-  const nx=document.getElementById("next");
-  nx.onclick=()=>{phase="q";save();go();};
-  const boom=document.getElementById("boom");
-  if(boom)boom.onclick=()=>{liftoff();document.getElementById("launch").textContent="DÉCOLLAGE !";boom.hidden=true;nx.hidden=false;nx.textContent="La dernière page du carnet";};
+  <p class="msg">Bravo, la bande ! Anatole est très fier de vous.</p>
+  <p class="note">${lastM?"Le camion a traversé la rivière ! Il ne reste plus qu'à percer le secret d'Anatole…":"Chapitre suivant : "+CHAPTERS[ROUTE[pos].c]}</p>
+  <button class="big" id="next" type="button">Page suivante</button>`);
+  document.getElementById("next").onclick=()=>{phase="q";save();go();};
+}
+/* La page du message secret : deux décodeurs pour trouver le Projet X. */
+function codePage(){
+  phase="code";save();progress();
+  const words=encode(LIB.hide,LIB.key);
+  show(`${chapterTag()}${readerLine(false)}
+  <h2>Le message secret</h2>
+  <p class="msg">Anatole a écrit où se cache le Projet X… mais en code ! Prenez un crayon et suivez les étapes :</p>
+  <ol class="todo">
+   <li>Avec le <b>décodeur n°2</b> (les symboles), lisez le papier codé : il vous donne la <b>lettre-clé</b>.</li>
+   <li>Tournez le <b>décodeur n°1</b> pour mettre le <b>A rouge</b> en face de la lettre-clé <b>noire</b>.</li>
+   <li>Pour chaque lettre noire du message, écrivez la lettre <b>rouge</b> qui est en face.</li>
+  </ol>
+  <div class="cipher">${words.map(w=>`<span>${w}</span>`).join("")}</div>
+  <div class="hint" id="hintZone"><button class="hint-btn" id="hintBtn" type="button">Besoin d'aide ?</button></div>
+  <button class="big green" id="found" type="button">On a trouvé le Projet X !</button>`);
+  document.getElementById("hintBtn").onclick=()=>{document.getElementById("hintZone").innerHTML=`<div class="hint-text"><small>Indice</small>La lettre-clé est <b>${LIB.key}</b>. Exemple : la lettre noire <b>${RING[(RING.indexOf("A")+RING.indexOf(LIB.key)-RING.indexOf("A"))%36]}</b> devient le <b>A</b> rouge.</div>`;};
+  document.getElementById("found").onclick=()=>{yay();pos++;phase="q";save();victory();};
 }
 function victory(){
-  pos=ROUTE.length;phase="victory";save();progress();document.getElementById("stepLabel").textContent="Projet X réparé";fanfare();
-  show(`${STAR}<h1>BRAVO, LA BANDE ! VOUS AVEZ RÉPARÉ LE PROJET X !</h1>
-  <p class="msg">Le chantier, le pilote, le pont et la fusée : grâce à vous, l'invention d'Anatole est terminée.</p>
+  pos=ROUTE.length;phase="victory";save();progress();document.getElementById("stepLabel").textContent="Projet X trouvé";fanfare();
+  show(`${STAR}<h1>BRAVO, LA BANDE ! VOUS AVEZ TROUVÉ LE PROJET X !</h1>
+  <p class="msg">Le camion-benne, la pelleteuse, le pont et les décodeurs : grâce à vous, le secret d'Anatole est découvert.</p>
   <button class="big green" id="gift" type="button">Découvrir la surprise</button>`);
   document.getElementById("gift").onclick=surprise;
 }
 function surprise(){
   phase="surprise";save();progress();document.getElementById("stepLabel").textContent="Surprise !";yay();
-  show(`${BOX}${ART[4]}<h2>La surprise d'Anatole</h2>
-  <p class="msg">Ouvrez la grande boîte : chacun y trouve son propre set LEGO, à emporter à la maison !</p>
+  show(`${GIFT}<h2>La surprise d'Anatole</h2>
+  <p class="msg">Le Projet X, c'est la bibliothèque secrète d'Anatole… et des cadeaux pour toute la bande ! Chacun a son propre set LEGO à emporter à la maison.</p>
   <ul class="gifts">${[...Array(band.n).keys()].map(j=>`<li style="--r:${[-1,1,-.5,.8][j]}deg">Un set LEGO pour ${nameOf(j)}</li>`).join("")}</ul>
-  <div class="find library"><small>Et la bibliothèque secrète d'Anatole…</small>Pour ${nameOf(band.bday)}, qui fête son anniversaire : les livres d'Anatole et un jeu. Anatole les offre pour dire merci à toute la bande.</div>
+  <div class="find library"><small>La bibliothèque secrète d'Anatole</small>Pour ${nameOf(band.bday)}, qui fête son anniversaire : les livres d'Anatole et un jeu. Anatole les offre pour dire merci à toute la bande.</div>
   <p class="note">Joyeux anniversaire !</p>
   <button class="big red" id="again" type="button">Recommencer la quête</button>`);
   document.getElementById("again").onclick=()=>{const b=document.getElementById("again");b.textContent="Sûr ? Appuyez encore pour tout recommencer";b.onclick=()=>{resetProgress();intro();};};
@@ -523,13 +527,18 @@ function surprise(){
 function parent(){if(!pin)return parentPanel();pinCheck("Mode parent","Réservé aux adultes : tapez le code secret.",parentPanel,()=>resume());}
 function parentPanel(){
   stopTimer();document.getElementById("stepLabel").textContent="Mode parent";
-  const steps=ROUTE.map((st,n)=>st.r?`<div><label for="h_${st.r}">Page ${n+1} · ${RIDDLES[st.r].title}<br><span class="contains">Contient : ${st.find.replace("{bday}",nameOf(band.bday))}</span></label><input id="h_${st.r}" value="${esc(RIDDLES[st.r].hide)}"></div>`:`<p class="small"><b>Page ${n+1} · Construction : ${MISSIONS[st.m].title}</b></p>`).join("");
+  const steps=ROUTE.map((st,n)=>st.r?`<div><label for="h_${st.r}">Page ${n+1} · ${RIDDLES[st.r].title}<br><span class="contains">Contient : ${st.find.replace("{bday}",nameOf(band.bday))}</span></label><input id="h_${st.r}" value="${esc(RIDDLES[st.r].hide)}"></div>`:st.msg?`<p class="small"><b>Page ${n+1} · Le message secret</b> (réglages plus bas)</p>`:`<p class="small"><b>Page ${n+1} · Construction : ${MISSIONS[st.m].title}</b></p>`).join("");
   show(`<h2>Mode parent</h2>
   <p class="small">Tout est enregistré sur cet appareil uniquement.</p>
   <h3 class="sub">La bande</h3>
   ${bandForm()}
   <h3 class="sub">Les cachettes</h3>
   <div class="parent">${steps}</div>
+  <h3 class="sub">Le message secret (bibliothèque)</h3>
+  <div class="parent"><div><label for="lib_h">Cachette de la bibliothèque (sera codée)</label><input id="lib_h" value="${esc(LIB.hide)}"></div>
+  <div><label for="lib_k">Lettre-clé du décodeur n°1</label><select id="lib_k">${[...RING].filter(c=>c!=="A").map(c=>`<option ${c===LIB.key?"selected":""}>${c}</option>`).join("")}</select></div></div>
+  <p class="small">Message codé : <b id="lib_prev">${encode(LIB.hide,LIB.key).join(" ")}</b></p>
+  <p class="small">Sur le papier codé (avec le décodeur n°2) : écrivez « Placez le A en face du » + un symbole de votre choix, puis dessinez le symbole qui est en face de la lettre-clé <b id="lib_k2">${LIB.key}</b>.</p>
   <h3 class="sub">La voix d'Anatole</h3>
   ${VOICE.ok?`<div class="parent"><div><label for="vName">Voix</label><select id="vName">${frVoices().sort((x,y)=>voiceScore(y)-voiceScore(x)).map(v=>`<option value="${esc(v.name)}" ${VOICE.v&&VOICE.v.name===v.name?"selected":""}>${esc(v.name)}</option>`).join("")||'<option value="">Voix française par défaut</option>'}</select></div>
   <div><label for="vRate">Vitesse : <span id="vRateV">${VOICE.cfg.rate}</span></label><input id="vRate" type="range" min="0.8" max="1.6" step="0.05" value="${VOICE.cfg.rate}"></div>
@@ -551,6 +560,7 @@ function parentPanel(){
     document.getElementById("err").textContent="";
     if(np){pin=np;lsSet(K_PIN,pin);document.getElementById("np").value="";}
     RIDDLE_IDS.forEach(id=>{const v=document.getElementById("h_"+id).value.trim();if(v)RIDDLES[id].hide=v});
+    const lh=document.getElementById("lib_h").value.trim();LIB={hide:lh||LIB.hide,key:document.getElementById("lib_k").value};lsSet(K_LIB,LIB);
     const ok=saveHides()&bandRead();
     document.getElementById("saved").textContent=ok?"Enregistré.":"Gardé pour cette séance (l'appareil ne permet pas l'enregistrement).";
   };
@@ -561,6 +571,8 @@ function parentPanel(){
     document.getElementById("vTest").onclick=()=>{apply();try{speechSynthesis.cancel();}catch(e){}setTimeout(()=>{const u=new SpeechSynthesisUtterance("Bonjour la bande ! C'est moi, Anatole. Oh non, encore une catastrophe !");u.lang="fr-FR";try{if(VOICE.v)u.voice=VOICE.v;}catch(e){}u.rate=VOICE.cfg.rate;u.pitch=VOICE.cfg.pitch;speechSynthesis.speak(u);},120);};
   }
   bandWire();
+  const libUp=()=>{document.getElementById("lib_prev").textContent=encode(document.getElementById("lib_h").value||LIB.hide,document.getElementById("lib_k").value).join(" ");document.getElementById("lib_k2").textContent=document.getElementById("lib_k").value;};
+  document.getElementById("lib_h").oninput=libUp;document.getElementById("lib_k").onchange=libUp;
   document.getElementById("back").onclick=()=>resume();
   const rb=document.getElementById("reset");
   rb.onclick=()=>{rb.textContent="Sûr ? Appuyez encore pour remettre à zéro";rb.onclick=()=>{resetProgress();intro();};};

@@ -7,7 +7,7 @@ Quête d'anniversaire interactive pour enfants (6–8 ans), dans l'esprit des av
 - Bonne réponse : tampon « Très bien ! » et la cachette de la pièce s'affiche.
 - Indice : chaque page propose un indice, mais celui qui le prend doit ensuite répondre à une question bonus.
 - Mauvaise réponse : « Oh non, encore une catastrophe ! », et on recule d'une page.
-- **4 chapitres, 15 énigmes, 5 constructions** : le camion-benne et la pelleteuse (LEGO Technic 42233), le pilote et la fusée (LEGO Classic 11037), le pont de Léonard en Kapla. Les cachettes contiennent les sacs de briques et les morceaux de notice. Un adulte valide chaque construction avec son code secret, le chrono ne pénalise jamais.
+- **4 chapitres, 13 énigmes, 3 constructions et un message codé** : le camion-benne et la pelleteuse (LEGO Technic 42233, 3 sacs + 1 notice chacun), le pont de Léonard en Kapla, puis deux décodeurs pour lire où se cache le Projet X (la bibliothèque d'Anatole).
 - **Un seul rôle, le lecteur** : à chaque page, un autre enfant lit la question à voix haute et appuie sur la réponse. Tout le reste se fait ensemble. De 2 à 4 enfants, à choisir au début. Pas de points ni de classement.
 - **Fiches à imprimer** : [fiches/fiches-a-imprimer.pdf](fiches/fiches-a-imprimer.pdf).
 - **Voix d'Anatole** : bouton « Écouter Anatole » en haut, la page est lue en français par la voix du navigateur.
@@ -47,34 +47,31 @@ Projet familial non officiel, sans lien avec les auteurs ou l'éditeur d'Anatole
 
 **Распечатать:** [fiches/fiches-a-imprimer.pdf](fiches/fiches-a-imprimer.pdf) — таблица подготовки, карточка моста Леонардо на французском, шаги 5–10 (2 части), этикетки для пакетиков, картонная дорога.
 
-«Проект X» Анатоля — ракета. 4 главы, 15 загадок, 5 строек, около часа. Каждая загадка ведёт к тайнику, где лежит пакетик деталей или кусок инструкции. Играют от 2 до 4 детей (число выбирается при старте). Одна роль — чтец: на каждой странице читает следующий ребёнок по кругу, ищут и строят все вместе.
+«Проект X» Анатоля — его секретная библиотека (подарок имениннику). 4 главы: самосвал, экскаватор, мост, дешифраторы. 13 загадок, 3 стройки и шифровка, около часа. Каждая загадка ведёт к тайнику, где лежит пакетик деталей или кусок инструкции. Играют от 2 до 4 детей (число выбирается при старте). Одна роль — чтец: на каждой странице читает следующий ребёнок по кругу, ищут и строят все вместе.
 
 | Стр. | Задание | Ответ | Что в тайнике |
 |---|---|---|---|
-| 1 | Шифр A=1: 12 · 21 · 14 · 5 | LUNE | Пакетик самосвала |
-| 2 | Дом на спине, блестящий след | L'escargot | Инструкция самосвала |
-| **3** | **Стройка 1: самосвал (LEGO Technic 42233), 5 мин** | код взрослого | самосвал сохранить для моста |
-| 4 | J F M A M J ? | J | Пакетик экскаватора |
-| 5 | Красная левее синей, зелёная правее синей | La bleue | Инструкция экскаватора |
-| **6** | **Стройка 2: экскаватор (LEGO Technic 42233), 5 мин** | код взрослого | экскаватор грузит деталь в кузов самосвала |
-| 7 | Цифры с отражением (рисунки на клетках): 0, 1, 2, 3, 4, ? | 5 | Пакетик астронавта |
-| 8 | Зубы, но не кусается | L'engrenage | Инструкция астронавта, часть 1 |
-| 9 | Кольца, но не на пальцах | Saturne | Инструкция астронавта, часть 2 |
-| **10** | **Стройка 3: астронавт (LEGO 11037), 3 мин** | код взрослого | каждый ставит хотя бы одну деталь |
-| 11 | L M M J V S ? | D | Карточка моста, часть 1 |
-| 12 | Живёт в воде, без лап | Le poisson | Карточка моста, часть 2 |
-| 13 | 5 опор, сколько арок? | 4 | Картонная дорога |
-| **14** | **Стройка 4: мост Леонардо из Капла, 15 мин** | код взрослого | астронавт переходит пешком, самосвал едет по картонной дороге |
-| 15 | 3 транспорта (велосипеды и машины), 10 колёс: сколько машин? | 2 | Пакетик №1 ракеты |
-| 16 | 1, 2, 4, 7, 11, ? | 16 | Пакетик №2 ракеты |
-| 17 | L · A · D · É · G · C · O · L · E | DÉCOLLAGE | Инструкция ракеты |
-| **18** | **Стройка 5: ракета (LEGO 11037), 3 мин**, затем «Décollage !» | код взрослого |  |
-| 19 | Je monte et ne redescends jamais | L'âge | «Grande boîte»: наборы LEGO каждому и записка Анатоля |
-| 20 | Записка: «нет рта, но рассказываю истории; есть спина, но нет ног…» | Le livre | «Библиотека Анатоля»: книги и игра для именинника |
+| 1 | Le mot secret | LUNE | Пакетик №1 самосвала |
+| 2 | La devinette du jardin | L'escargot | Пакетик №2 самосвала |
+| 3 | La suite mystère (J F M A M J ?) | J | Пакетик №3 самосвала |
+| 4 | Le garage d'Anatole | La bleue | Инструкция самосвала |
+| **5** | **Стройка 1 · Le camion-benne (Technic 42233), 5 min** | — | — |
+| 6 | Les chiffres à l'envers | 5 | Пакетик №1 экскаватора |
+| 7 | L'invention | L'engrenage | Пакетик №2 экскаватора |
+| 8 | Le garage du chantier (3 véhicules, 10 roues) | 2 voitures | Пакетик №3 экскаватора |
+| 9 | Les camions du chantier (1, 2, 4, 7, 11, ?) | 16 | Инструкция экскаватора |
+| **10** | **Стройка 2 · La pelleteuse (Technic 42233), 5 min** | — | — |
+| 11 | Encore des lettres (L M M J V S ?) | D | Карточка моста, часть 1 |
+| 12 | Qui vit dans la rivière ? | Le poisson | Карточка моста, часть 2 |
+| 13 | Les piliers du pont | 4 | Картонная дорога |
+| **14** | **Стройка 3 · Le pont de Léonard (Kapla), 15 min** | — | — |
+| 15 | La devinette de la nuit | La lettre N | Дешифратор №1 (буквы) |
+| 16 | La dernière page | L'âge | Дешифратор №2 (символы) + записка с ключом |
+| 17 | Le message secret (шифровка на сайте) | тайник библиотеки | Библиотека: книги и игра для именинника |
 
-Финал: «BRAVO, LA BANDE ! VOUS AVEZ RÉPARÉ LE PROJET X !», затем экран с сюрпризом: набор LEGO для каждого и «библиотека Анатоля» — подарок именинника, которого выбирают при старте.
+Финал: шифровка на сайте (дешифратор №2 даёт букву-ключ из записки, дешифратором №1 читаем тайник библиотеки) → «BRAVO, LA BANDE ! VOUS AVEZ TROUVÉ LE PROJET X !» → экран с сюрпризом: библиотека для именинника и набор LEGO для каждого.
 
-**Инструкции LEGO** (бесплатно, распечатать страницы нужной модели): Technic 42233 — бумажные инструкции из коробки (самосвал и экскаватор, их не резать); [11037 Les planètes créatives](https://www.lego.com/fr-fr/service/building-instructions/11037). Детали каждой модели заранее разложить по пакетикам.
+**Инструкции LEGO:** Technic 42233 — бумажные инструкции из коробки (самосвал и экскаватор, целиком). Детали каждой модели заранее разложить на 3 пакетика.
 
 **Мост Леонардо:** 18 дощечек Капла с цветными наклейками (красные, жёлтые, зелёные, оранжевые). Схема с картинками к каждому шагу: [davinci_bridge.pdf](https://www.washoecountylibrary.us/_files/pdf/activities/davinci_bridge.pdf) (Washoe County Library, на английском) — распечатать. Шаги 1–4 взрослый делает до игры, шаги 5–10 дети делают по французской карточке из нашего PDF. Мост собирают плоским и придерживают, потом он сам поднимается. Собрать целиком один раз заранее.
 
