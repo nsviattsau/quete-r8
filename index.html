@@ -220,28 +220,28 @@ const BONUS=[
 ];
 const OOPS=["Oh non, encore une catastrophe !","Patatras ! La boîte est tombée !","Oups ! Le carnet a pris l'eau !","Badaboum ! Tout s'est renversé !"];
 
-/* Missions de construction : LEGO Classic 11036 et 11037, Kapla. */
+/* Missions de construction : LEGO Technic 42233 (camion-benne + pelleteuse), LEGO Classic 11037, Kapla. */
 const MISSIONS=[
- {title:"Le tout-terrain", min:3, story:"Pour transporter les pièces de ma fusée jusqu'à la base de lancement, il me faut un véhicule. Mais le mien est en morceaux !",
-  todo:["Ouvrez les sacs n°1 et n°2 du tout-terrain.","Assemblez les deux morceaux de la notice.","Construisez le tout-terrain ensemble, en suivant la notice.","Gardez-le bien : il devra traverser le pont !"],
-  check:"L'adulte vérifie que le tout-terrain est complet et qu'il roule."},
+ {title:"Le chantier", min:3, story:"Pour charger les pièces de ma fusée et les emporter jusqu'à la base de lancement, il me faut une pelleteuse et un camion-benne. Mais ils sont en morceaux !",
+  todo:["Formez deux équipes : une construit le camion-benne, l'autre la pelleteuse.","Chaque équipe prend son sac et sa notice.","Le test : la pelleteuse dépose une petite pièce dans la benne du camion !","Gardez bien le camion : il devra traverser le pont !"],
+  check:"L'adulte vérifie que les deux engins sont complets et que la pelleteuse a chargé le camion."},
  {title:"Le pilote", min:3, story:"Une fusée sans pilote, ça ne décolle pas ! Mon astronaute s'est complètement démonté…",
   todo:["Ouvrez le sac de l'astronaute.","Assemblez les deux morceaux de la notice.","Construisez l'astronaute. Chacun pose au moins une pièce !"],
   check:"L'adulte vérifie que l'astronaute est complet et que chacun a posé une pièce."},
  {title:"Le pont de Léonard", min:15, story:"Une rivière nous sépare de la base de lancement ! J'ai commencé un pont magique, sans clou et sans colle, inventé par Léonard de Vinci. Mais je n'ai pas réussi à le finir.",
-  todo:["Assemblez les deux morceaux de la fiche du pont.","Continuez le pont avec les étapes 5 à 10 : regardez les images de la grande fiche. Une personne tient le pont à plat, une autre pose les planches.","Faites traverser l'astronaute à pied sur le pont.","Posez la route en carton sur le pont et faites passer le tout-terrain !"],
+  todo:["Assemblez les deux morceaux de la fiche du pont.","Continuez le pont avec les étapes 5 à 10 : regardez les images de la grande fiche. Une personne tient le pont à plat, une autre pose les planches.","Faites traverser l'astronaute à pied sur le pont.","Posez la route en carton sur le pont et faites passer le camion-benne !"],
   check:"L'adulte vérifie que le pont tient tout seul et que l'astronaute a traversé."},
  {title:"La fusée", min:3, story:"Toutes les pièces sont là ! Il ne reste plus qu'à construire le Projet X : ma fusée.",
   todo:["Ouvrez les sacs n°1 et n°2 de la fusée.","Suivez la notice et construisez la fusée ensemble.","Posez la fusée sur la base de lancement, avec l'astronaute à côté."],
   check:"L'adulte vérifie que la fusée est prête au décollage."}
 ];
 /* Parcours : 4 chapitres. r = énigme (id), find = ce qu'il y a dans la cachette ; m = mission. */
-const CHAPTERS=["Le tout-terrain","Le pilote","Le pont","La fusée","La surprise"];
+const CHAPTERS=["Le chantier","Le pilote","Le pont","La fusée","La surprise"];
 const ROUTE=[
- {c:0,r:"secret",find:"Le sac n°1 du tout-terrain"},
- {c:0,r:"escargot",find:"Le sac n°2 du tout-terrain"},
- {c:0,r:"mois",find:"La notice du tout-terrain, morceau 1"},
- {c:0,r:"garage",find:"La notice du tout-terrain, morceau 2"},
+ {c:0,r:"secret",find:"Le sac du camion-benne"},
+ {c:0,r:"escargot",find:"Le sac de la pelleteuse"},
+ {c:0,r:"mois",find:"La notice du camion-benne"},
+ {c:0,r:"garage",find:"La notice de la pelleteuse"},
  {c:0,m:0},
  {c:1,r:"miroir",find:"Le sac de l'astronaute"},
  {c:1,r:"engrenage",find:"La notice de l'astronaute, morceau 1"},
@@ -350,7 +350,7 @@ function intro(){
   const btns=started?`<button class="big green" id="resume" type="button">Reprendre la mission (page ${Math.min(pos+1,ROUTE.length)})</button><button class="big red" id="restart" type="button">Recommencer depuis le début</button>`:`<button class="big" id="go" type="button">Ouvrir le carnet</button>`;
   show(`<div class="intro-art">${BOX}${XSTAMP}</div><h1>Au secours, la bande !</h1>
   <p class="msg">Anatole construisait en secret une fusée pour l'anniversaire : le <b>Projet X</b>. Il a voulu bien faire… et patatras ! La boîte est tombée, et toutes les pièces se sont éparpillées dans la maison.</p>
-  <p class="msg">Heureusement, il a tout noté dans son carnet. Répondez à ses énigmes pour retrouver les sacs de pièces et les morceaux de notice, puis construisez ensemble le tout-terrain, le pilote, le pont et la fusée.</p>
+  <p class="msg">Heureusement, il a tout noté dans son carnet. Répondez à ses énigmes pour retrouver les sacs de pièces et les morceaux de notice, puis construisez le camion-benne et la pelleteuse, le pilote, le pont et la fusée.</p>
   <p class="note">Attention : une mauvaise réponse, et c'est la catastrophe ! On recule d'une page.</p>
   <div class="row">${btns}</div>`);
   const go=document.getElementById("go"), rs=document.getElementById("resume"), rr=document.getElementById("restart");
@@ -500,7 +500,7 @@ function missionDone(){
 function victory(){
   pos=ROUTE.length;phase="victory";save();progress();document.getElementById("stepLabel").textContent="Projet X réparé";fanfare();
   show(`${STAR}<h1>BRAVO, LA BANDE ! VOUS AVEZ RÉPARÉ LE PROJET X !</h1>
-  <p class="msg">Le tout-terrain, le pilote, le pont et la fusée : grâce à vous, l'invention d'Anatole est terminée.</p>
+  <p class="msg">Le chantier, le pilote, le pont et la fusée : grâce à vous, l'invention d'Anatole est terminée.</p>
   <button class="big green" id="gift" type="button">Découvrir la surprise</button>`);
   document.getElementById("gift").onclick=surprise;
 }

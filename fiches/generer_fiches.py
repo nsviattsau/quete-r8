@@ -72,11 +72,11 @@ def top_svg():
 <text x="176" y="20" fill="#5a3d1a">traverse</text></svg>'''
 
 ROWS=[  # page, énigme, réponse, contenu, cachette par défaut
- (1,"Le mot secret","LUNE","Пакетик №1 внедорожника","Sous un coussin du canapé"),
- (2,"La devinette du jardin","L'escargot","Пакетик №2 внедорожника","Dans le panier à chaussures"),
- (3,"La suite mystère (J F M A M J ?)","J","Инструкция внедорожника, часть 1","Derrière les livres de l'étagère"),
- (4,"Le garage d'Anatole","La bleue","Инструкция внедорожника, часть 2","Sous le tapis de l'entrée"),
- (5,"СТРОЙКА 1 · Le tout-terrain (LEGO 11036)","—","—","—"),
+ (1,"Le mot secret","LUNE","Пакетик самосвала","Sous un coussin du canapé"),
+ (2,"La devinette du jardin","L'escargot","Пакетик экскаватора","Dans le panier à chaussures"),
+ (3,"La suite mystère (J F M A M J ?)","J","Инструкция самосвала","Derrière les livres de l'étagère"),
+ (4,"Le garage d'Anatole","La bleue","Инструкция экскаватора","Sous le tapis de l'entrée"),
+ (5,"СТРОЙКА 1 · Le chantier : camion-benne + pelleteuse (LEGO Technic 42233), 2 équipes","—","—","—"),
  (6,"Les chiffres à l'envers","5","Пакетик астронавта","Sous la nappe"),
  (7,"L'invention","L'engrenage","Инструкция астронавта, часть 1","Salle de bain, serviettes"),
  (8,"La planète au chapeau","Saturne","Инструкция астронавта, часть 2","Dans le panier à linge"),
@@ -93,7 +93,7 @@ ROWS=[  # page, énigme, réponse, contenu, cachette par défaut
  (19,"La bibliothèque secrète","Le livre","Книги Анатоля и игра для именинника","Armoire de la chambre"),
 ]
 rows="".join(f'<tr class="{"m" if r[2]=="—" else ""}"><td>{r[0]}</td><td>{html.escape(r[1])}</td><td>{html.escape(r[2])}</td><td>{html.escape(r[3])}</td><td>{html.escape(r[4])}</td><td class="box"></td></tr>' for r in ROWS)
-LABELS=["Sac n°1 · Le tout-terrain","Sac n°2 · Le tout-terrain","Notice du tout-terrain · morceau 1","Notice du tout-terrain · morceau 2",
+LABELS=["Sac · Le camion-benne","Sac · La pelleteuse","Notice du camion-benne","Notice de la pelleteuse",
  "Sac · L'astronaute","Notice de l'astronaute · morceau 1","Notice de l'astronaute · morceau 2","La route en carton",
  "Sac n°1 · La fusée","Sac n°2 · La fusée","Notice de la fusée","La boîte d'Anatole"]
 labels="".join(f'<div class="lab"><small>Le carnet d\'Anatole</small>{html.escape(l)}</div>' for l in LABELS)
@@ -126,8 +126,8 @@ ul,ol{{margin:1mm 0 2mm;padding-left:5mm}} li{{margin:.6mm 0}}
 <table><tr><th>Стр.</th><th>Загадка / стройка</th><th>Ответ</th><th>Что положить в тайник</th><th>Тайник по умолчанию</th><th>✓</th></tr>{rows}</table>
 <h3>Что подготовить</h3>
 <ul>
-<li><b>LEGO 11036</b> (внедорожник / off-roader) и <b>11037</b> (астронавт и ракета): инструкции бесплатно на lego.com → Service → Building instructions → номер набора. Распечатайте страницы нужной модели. Инструкции внедорожника и астронавта разрежьте пополам (2 части), ракету оставьте целой.</li>
-<li>По инструкции разложите детали каждой модели по пакетикам (внедорожник и ракета — на 2 пакетика, астронавт — 1). Наклейте этикетки со страницы 3.</li>
+<li><b>LEGO Technic 42233</b> (самосвал и экскаватор): бумажные инструкции из коробки, каждую целиком в свой тайник; разберите модели и разложите детали в 2 пакетика. <b>LEGO Classic 11037</b> (астронавт и ракета): инструкции на lego.com → Service → Building instructions → 11037; инструкцию астронавта разрежьте пополам, ракету оставьте целой.</li>
+<li>По инструкции разложите детали каждой модели по пакетикам (самосвал — 1, экскаватор — 1, астронавт — 1, ракета — 2). Наклейте этикетки со страницы 3.</li>
 <li><b>Мост Леонардо:</b> распечатайте схему с картинками (davinci_bridge.pdf, Washoe County Library, ссылка в README) — дети смотрят на картинки. 18 дощечек Капла пометьте цветными наклейками как на схеме: красные, жёлтые, зелёные, оранжевые. До игры сделайте сами <b>шаги 1–4</b> (это «fondations» Анатоля) и разберите обратно стопкой рядом — или оставьте собранными. Карточку на французском (стр. 2) разрежьте пополам: шаги 5–7 и 8–10. Обязательно соберите мост целиком один раз заранее.</li>
 <li><b>Картонная дорога</b> (стр. 4): наклейте две полоски на картон и соедините скотчем.</li>
 <li>Коробка «La boîte d'Anatole» для находок. В «grande boîte» — наборы LEGO для каждого ребёнка, рядом отдельно «bibliothèque d'Anatole»: книги и игра для именинника.</li>
