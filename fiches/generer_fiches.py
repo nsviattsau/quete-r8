@@ -72,29 +72,28 @@ def top_svg():
 <text x="176" y="20" fill="#5a3d1a">traverse</text></svg>'''
 
 ROWS=[  # page, énigme, réponse, contenu, cachette par défaut
- (1,"Le mot secret","LUNE","Пакетик №1 внедорожника","Sous un coussin du canapé"),
- (2,"La devinette du jardin","L'escargot","Пакетик №2 внедорожника","Dans le panier à chaussures"),
- (3,"La suite mystère (J F M A M J ?)","J","Инструкция внедорожника, часть 1","Derrière les livres de l'étagère"),
- (4,"Le garage d'Anatole","La bleue","Инструкция внедорожника, часть 2","Sous le tapis de l'entrée"),
- (5,"СТРОЙКА 1 · Le tout-terrain (LEGO 11036)","—","—","—"),
- (6,"Les chiffres à l'envers","5","Пакетик астронавта","Sous la nappe"),
- (7,"L'invention","L'engrenage","Инструкция астронавта, часть 1","Salle de bain, serviettes"),
- (8,"La planète au chapeau","Saturne","Инструкция астронавта, часть 2","Dans le panier à linge"),
- (9,"СТРОЙКА 2 · Le pilote (LEGO 11037)","—","—","—"),
- (10,"Encore des lettres (L M M J V S ?)","D","Карточка моста, часть 1","Boîte à jouets"),
- (11,"Qui vit dans la rivière ?","Le poisson","Карточка моста, часть 2","Derrière un rideau"),
- (12,"Les piliers du pont","4","Картонная дорога","Sous le lit d'un enfant"),
- (13,"СТРОЙКА 3 · Le pont de Léonard (Kapla)","—","—","—"),
- (14,"Le calcul de roues","12","Пакетик №1 ракеты","Placard de la cuisine"),
- (15,"Le compte à rebours","2","Пакетик №2 ракеты","Tiroir de la cuisine"),
- (16,"Le mot mélangé","FUSÉE","Инструкция ракеты","Derrière la porte du salon"),
- (17,"СТРОЙКА 4 · La fusée (LEGO 11037)","—","—","—"),
- (18,"La dernière page","L'âge","LEGO каждому + книги и игра имениннику","La grande boîte, salon"),
+ (1, "Le mot secret", "LUNE", "Пакетик №1 самосвала", "Sous un coussin du canapé"),
+ (2, "La devinette du jardin", "L'escargot", "Пакетик №2 самосвала", "Panier à chaussures"),
+ (3, "La suite mystère (J F M A M J ?)", "J", "Пакетик №3 самосвала", "Derrière les livres de l'étagère"),
+ (4, "Le garage d'Anatole", "La bleue", "Инструкция самосвала", "Sous le tapis de l'entrée"),
+ (5, "СТРОЙКА 1 · Le camion-benne (Technic 42233), 5 min", "—", "—", "—"),
+ (6, "Les chiffres à l'envers", "5", "Пакетик №1 экскаватора", "Sous la nappe"),
+ (7, "L'invention", "L'engrenage", "Пакетик №2 экскаватора", "Salle de bain, serviettes"),
+ (8, "Le garage du chantier (3 véhicules, 10 roues)", "2 voitures", "Пакетик №3 экскаватора", "Placard de la cuisine"),
+ (9, "Les camions du chantier (1, 2, 4, 7, 11, ?)", "16", "Инструкция экскаватора", "Tiroir de la cuisine"),
+ (10, "СТРОЙКА 2 · La pelleteuse (Technic 42233), 5 min", "—", "—", "—"),
+ (11, "Encore des lettres (L M M J V S ?)", "D", "Карточка моста, часть 1", "Boîte à jouets"),
+ (12, "Qui vit dans la rivière ?", "Le poisson", "Карточка моста, часть 2", "Derrière un rideau"),
+ (13, "Les piliers du pont", "4", "Картонная дорога", "Sous le lit d'un enfant"),
+ (14, "СТРОЙКА 3 · Le pont de Léonard (Kapla), 15 min", "—", "—", "—"),
+ (15, "La devinette de la nuit", "La lettre N", "Дешифратор №1 (буквы)", "Sous le paillasson"),
+ (16, "La dernière page", "L'âge", "Дешифратор №2 (символы) + записка с ключом", "Tiroir du bureau"),
+ (17, "Le message secret (шифровка на сайте)", "тайник библиотеки", "Библиотека: книги и игра для именинника", "Armoire de la chambre"),
 ]
 rows="".join(f'<tr class="{"m" if r[2]=="—" else ""}"><td>{r[0]}</td><td>{html.escape(r[1])}</td><td>{html.escape(r[2])}</td><td>{html.escape(r[3])}</td><td>{html.escape(r[4])}</td><td class="box"></td></tr>' for r in ROWS)
-LABELS=["Sac n°1 · Le tout-terrain","Sac n°2 · Le tout-terrain","Notice du tout-terrain · morceau 1","Notice du tout-terrain · morceau 2",
- "Sac · L'astronaute","Notice de l'astronaute · morceau 1","Notice de l'astronaute · morceau 2","La route en carton",
- "Sac n°1 · La fusée","Sac n°2 · La fusée","Notice de la fusée","La boîte d'Anatole"]
+LABELS=["Sac n°1 · Le camion-benne","Sac n°2 · Le camion-benne","Sac n°3 · Le camion-benne","Notice du camion-benne",
+ "Sac n°1 · La pelleteuse","Sac n°2 · La pelleteuse","Sac n°3 · La pelleteuse","Notice de la pelleteuse",
+ "La route en carton","Décodeur n°1","Décodeur n°2 + le papier codé","La boîte d'Anatole"]
 labels="".join(f'<div class="lab"><small>Le carnet d\'Anatole</small>{html.escape(l)}</div>' for l in LABELS)
 def road():
     dash="".join(f'<rect x="{10+i*30}" y="27" width="18" height="4" fill="#fff"/>' for i in range(9))
@@ -125,11 +124,11 @@ ul,ol{{margin:1mm 0 2mm;padding-left:5mm}} li{{margin:.6mm 0}}
 <table><tr><th>Стр.</th><th>Загадка / стройка</th><th>Ответ</th><th>Что положить в тайник</th><th>Тайник по умолчанию</th><th>✓</th></tr>{rows}</table>
 <h3>Что подготовить</h3>
 <ul>
-<li><b>LEGO 11036</b> (внедорожник / off-roader) и <b>11037</b> (астронавт и ракета): инструкции бесплатно на lego.com → Service → Building instructions → номер набора. Распечатайте страницы нужной модели. Инструкции внедорожника и астронавта разрежьте пополам (2 части), ракету оставьте целой.</li>
-<li>По инструкции разложите детали каждой модели по пакетикам (внедорожник и ракета — на 2 пакетика, астронавт — 1). Наклейте этикетки со страницы 3.</li>
+<li><b>LEGO Technic 42233</b> (самосвал и экскаватор): разберите модели, детали каждой разложите на <b>3 пакетика</b>; бумажные инструкции из коробки — каждую целиком в свой тайник. Наклейте этикетки со страницы 3.</li>
+<li><b>Дешифраторы:</b> круг с буквами — в тайник стр. 15, круг с символами вместе с запиской — в тайник стр. 16. Записка: «Placez le A en face du» + символ, который выберете, и ниже символ, стоящий напротив буквы-ключа (по умолчанию <b>D</b>). Ключ и тайник библиотеки задаются в «Mode parent», там же видно, как выглядит шифровка.</li>
 <li><b>Мост Леонардо:</b> распечатайте схему с картинками (davinci_bridge.pdf, Washoe County Library, ссылка в README) — дети смотрят на картинки. 18 дощечек Капла пометьте цветными наклейками как на схеме: красные, жёлтые, зелёные, оранжевые. До игры сделайте сами <b>шаги 1–4</b> (это «fondations» Анатоля) и разберите обратно стопкой рядом — или оставьте собранными. Карточку на французском (стр. 2) разрежьте пополам: шаги 5–7 и 8–10. Обязательно соберите мост целиком один раз заранее.</li>
 <li><b>Картонная дорога</b> (стр. 4): наклейте две полоски на картон и соедините скотчем.</li>
-<li>Коробка «La boîte d'Anatole» для находок. В «grande boîte» — наборы LEGO для каждого ребёнка, рядом отдельно «bibliothèque d'Anatole»: книги и игра для именинника.</li>
+<li>Коробка «La boîte d'Anatole» для находок. Библиотека (книги и игра для именинника) — в тайнике из шифровки. Наборы LEGO для каждого ребёнка вручаете на экране с сюрпризом.</li>
 </ul>
 </section>
 
