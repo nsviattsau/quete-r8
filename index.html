@@ -282,12 +282,18 @@ let pin=String(lsGet(K_PIN,"")||"");
 let pos=0, phase="q", started=false, usedHint=false, bonusN=0, oopsN=0, actx=null, tLeft=0, tId=null;
 (function loadProgress(){const p=lsGet(K_PROG,null);if(p&&p.started){pos=Math.min(Math.max(0,p.pos|0),ROUTE.length);phase=p.phase||"q";usedHint=!!p.usedHint;bonusN=p.bonusN|0;oopsN=p.oopsN|0;started=true;}})();
 function save(){lsSet(K_PROG,{pos,phase,usedHint,bonusN,oopsN,started:true});}
-function resetProgress(){pos=0;phase="q";usedHint=false;started=false;lsDel(K_PROG);}
+function resetProgress(){pos=0;phase="q";usedHint=false;started=false;lsDel(K_PROG);club={name:"",nick:["","","",""],pass:"",knock:0};lsDel(K_CLUB);}
 
 const page=document.getElementById("page");
 const LETTERS=["A","B","C","D"];
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
-const nameOf=j=>esc((band.names[j]||"").trim()||`Joueur ${j+1}`);
+const K_CLUB="anatole-club-v1";
+const KNOCKS=["2 coups · pause · 2 coups","1 coup · pause · 3 coups","3 coups rapides · pause · 1 coup","1 coup · 1 coup · pause · 2 coups rapides"];
+let club=Object.assign({name:"",nick:["","","",""],pass:"",knock:0},lsGet(K_CLUB,{}));
+const realName=j=>esc((band.names[j]||"").trim()||`Joueur ${j+1}`);
+const nameOf=j=>{const n=((club.nick||[])[j]||"").trim();return n?esc(n):realName(j);};
+const clubName=()=>esc(club.name.trim()||"la bande");
+const norm=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
 function stopTimer(){if(tId){clearInterval(tId);tId=null;}}
 function show(html){stopTimer();if(typeof stopVoice==="function")stopVoice();page.innerHTML=html;window.scrollTo({top:0});}
 function shake(){document.body.classList.remove("oops");void document.body.offsetWidth;document.body.classList.add("oops");}
@@ -363,7 +369,28 @@ function rolesIntro(){
   <p class="msg">Tout le reste, on le fait <b>tous ensemble</b> : chercher les cachettes, construire, réfléchir.</p>
   <p class="small">Si le lecteur ne sait pas encore bien lire, la bande l'aide ! Le bouton « Écouter Anatole » peut aussi lire la page.</p>
   <button class="big" id="go" type="button">C'est parti !</button>`);
-  document.getElementById("go").onclick=start;
+  document.getElementById("go").onclick=clubPage;
+}
+/* Fondation du club : nom, surnoms, mot de passe, code secret pour frapper. */
+function clubPage(){
+  document.getElementById("stepLabel").textContent="Le club";
+  show(`<h2>Fondation du club</h2>
+  <p class="msg">Une vraie bande, c'est un club ! Avant la première énigme, choisissez ensemble :</p>
+  <div class="parent">
+   <div><label for="c_name">Le nom du club</label><input id="c_name" value="${esc(club.name)}" autocomplete="off"></div>
+   ${[...Array(band.n).keys()].map(j=>`<div><label for="c_n${j}">Le surnom de ${realName(j)}</label><input id="c_n${j}" value="${esc((club.nick||[])[j]||"")}" autocomplete="off"></div>`).join("")}
+   <div><label for="c_pass">Le mot de passe du club (archi-secret, à bien retenir !)</label><input id="c_pass" value="${esc(club.pass)}" autocomplete="off"></div>
+   <div><label for="c_knock">Le code secret pour frapper à la porte</label><select id="c_knock">${KNOCKS.map((k,i)=>`<option value="${i}" ${i===club.knock?"selected":""}>${k}</option>`).join("")}</select></div>
+  </div>
+  <p class="note">Entraînez-vous à frapper le code sur la table, tous ensemble !</p>
+  <p class="err" id="err"></p>
+  <button class="big" id="go" type="button">Le club est fondé !</button>`);
+  document.getElementById("go").onclick=()=>{
+    const pass=document.getElementById("c_pass").value.trim();
+    if(!norm(pass)){document.getElementById("err").textContent="Il faut un mot de passe : vous en aurez besoin à la fin !";return;}
+    club={name:document.getElementById("c_name").value.trim(),nick:[0,1,2,3].map(j=>{const el=document.getElementById("c_n"+j);return el?el.value.trim():((club.nick||[])[j]||"");}),pass,knock:+document.getElementById("c_knock").value};
+    lsSet(K_CLUB,club);start();
+  };
 }
 function start(){yay();pos=0;phase="q";usedHint=false;started=true;save();go();}
 function resume(){
@@ -498,12 +525,26 @@ function codePage(){
    <li>Avec le <b>décodeur n°2</b> (les symboles), lisez le papier codé : il vous donne la <b>lettre-clé</b>.</li>
    <li>Tournez le <b>décodeur n°1</b> pour mettre le <b>A rouge</b> en face de la lettre-clé <b>noire</b>.</li>
    <li>Pour chaque lettre noire du message, écrivez la lettre <b>rouge</b> qui est en face.</li>
+   <li>Allez-y ! Mais la porte ne s'ouvre qu'avec le code secret du club : <b>${KNOCKS[club.knock]||KNOCKS[0]}</b>.</li>
   </ol>
   <div class="cipher">${words.map(w=>`<span>${w}</span>`).join("")}</div>
   <div class="hint" id="hintZone"><button class="hint-btn" id="hintBtn" type="button">Besoin d'aide ?</button></div>
   <button class="big green" id="found" type="button">On a trouvé le Projet X !</button>`);
   document.getElementById("hintBtn").onclick=()=>{document.getElementById("hintZone").innerHTML=`<div class="hint-text"><small>Indice</small>La lettre-clé est <b>${LIB.key}</b>. Exemple : la lettre noire <b>${RING[(RING.indexOf("A")+RING.indexOf(LIB.key)-RING.indexOf("A"))%36]}</b> devient le <b>A</b> rouge.</div>`;};
-  document.getElementById("found").onclick=()=>{yay();pos++;phase="q";save();victory();};
+  document.getElementById("found").onclick=passPage;
+}
+/* Le mot de passe du club ouvre le Projet X. */
+function passPage(){
+  show(`${GIFT}<h2>Le coffre du Projet X</h2>
+  <p class="msg">Pour ouvrir le Projet X, tapez le mot de passe du club ${clubName()} !</p>
+  <div class="parent"><div><label for="pw">Mot de passe</label><input id="pw" autocomplete="off"></div></div>
+  <p class="err" id="err"></p>
+  <div class="row"><button class="big green" id="ok" type="button">Ouvrir</button><button class="big soft" id="back" type="button">Retour au message</button></div>`);
+  const inp=document.getElementById("pw");inp.focus({preventScroll:true});
+  const tryIt=()=>{if(norm(inp.value)===norm(club.pass)||!norm(club.pass)){yay();pos++;phase="q";save();victory();}
+    else{crash();shake();inp.value="";document.getElementById("err").textContent="Ce n'est pas le mot de passe du club… Réfléchissez ensemble !";}};
+  document.getElementById("ok").onclick=tryIt;inp.onkeydown=e=>{if(e.key==="Enter")tryIt();};
+  document.getElementById("back").onclick=codePage;
 }
 function victory(){
   pos=ROUTE.length;phase="victory";save();progress();document.getElementById("stepLabel").textContent="Projet X trouvé";fanfare();
@@ -518,6 +559,8 @@ function surprise(){
   <p class="msg">Le Projet X, c'est la bibliothèque secrète d'Anatole… et des cadeaux pour toute la bande ! Chacun a son propre set LEGO à emporter à la maison.</p>
   <ul class="gifts">${[...Array(band.n).keys()].map(j=>`<li style="--r:${[-1,1,-.5,.8][j]}deg">Un set LEGO pour ${nameOf(j)}</li>`).join("")}</ul>
   <div class="find library"><small>La bibliothèque secrète d'Anatole</small>Pour ${nameOf(band.bday)}, qui fête son anniversaire : les livres d'Anatole et un jeu. Anatole les offre pour dire merci à toute la bande.</div>
+  <div class="find"><small>Membres officiels du club ${clubName()}</small>${[...Array(band.n).keys()].map(j=>nameOf(j)).join(" · ")}</div>
+  <p class="msg">Remplissez vos cartes de membre et accrochez vos badges : vous êtes officiellement un club !</p>
   <p class="note">Joyeux anniversaire !</p>
   <button class="big red" id="again" type="button">Recommencer la quête</button>`);
   document.getElementById("again").onclick=()=>{const b=document.getElementById("again");b.textContent="Sûr ? Appuyez encore pour tout recommencer";b.onclick=()=>{resetProgress();intro();};};
@@ -545,6 +588,10 @@ function parentPanel(){
   <div><label for="vPitch">Hauteur : <span id="vPitchV">${VOICE.cfg.pitch}</span></label><input id="vPitch" type="range" min="0.8" max="2" step="0.05" value="${VOICE.cfg.pitch}"></div></div>
   <div class="row"><button class="big soft" id="vTest" type="button">Tester la voix</button></div>
   <p class="small">Les voix marquées « améliorée », « premium » ou « Google » sonnent moins comme un robot.</p>`:`<p class="small">Ce navigateur ne sait pas lire à voix haute.</p>`}
+  <h3 class="sub">Le club</h3>
+  <div class="parent"><div><label for="p_cname">Nom du club</label><input id="p_cname" value="${esc(club.name)}"></div>
+  <div><label for="p_cpass">Mot de passe du club</label><input id="p_cpass" value="${esc(club.pass)}"></div></div>
+  <p class="small">Code secret pour frapper : ${KNOCKS[club.knock]||KNOCKS[0]}. Surnoms : ${[...Array(band.n).keys()].map(j=>`${realName(j)} = ${nameOf(j)}`).join(", ")}.</p>
   <h3 class="sub">Code secret</h3>
   <div class="parent pinbox"><div><label for="np">${pin?"Nouveau code (laisser vide pour garder l'actuel)":"Choisir un code à 4 chiffres"}</label>${pinInput("np")}</div></div>
   <p class="err" id="err"></p>
@@ -560,6 +607,7 @@ function parentPanel(){
     document.getElementById("err").textContent="";
     if(np){pin=np;lsSet(K_PIN,pin);document.getElementById("np").value="";}
     RIDDLE_IDS.forEach(id=>{const v=document.getElementById("h_"+id).value.trim();if(v)RIDDLES[id].hide=v});
+    club.name=document.getElementById("p_cname").value.trim();club.pass=document.getElementById("p_cpass").value.trim()||club.pass;lsSet(K_CLUB,club);
     const lh=document.getElementById("lib_h").value.trim();LIB={hide:lh||LIB.hide,key:document.getElementById("lib_k").value};lsSet(K_LIB,LIB);
     const ok=saveHides()&bandRead();
     document.getElementById("saved").textContent=ok?"Enregistré.":"Gardé pour cette séance (l'appareil ne permet pas l'enregistrement).";

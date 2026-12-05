@@ -10,6 +10,7 @@ Quête d'anniversaire interactive pour enfants (6–8 ans), dans l'esprit des av
 - **4 chapitres, 13 énigmes, 3 constructions et un message codé** : le camion-benne et la pelleteuse (LEGO Technic 42233, 3 sacs + 1 notice chacun), le pont de Léonard en Kapla, puis deux décodeurs pour lire où se cache le Projet X (la bibliothèque d'Anatole).
 - **Un seul rôle, le lecteur** : à chaque page, un autre enfant lit la question à voix haute et appuie sur la réponse. Tout le reste se fait ensemble. De 2 à 4 enfants, à choisir au début. Pas de points ni de classement.
 - **Fiches à imprimer** : [fiches/fiches-a-imprimer.pdf](fiches/fiches-a-imprimer.pdf).
+- **Le club** : avant la première énigme, la bande fonde son club (nom, surnoms, mot de passe, code secret pour frapper). À la fin, le mot de passe ouvre le Projet X et chacun devient membre officiel du club.
 - **Voix d'Anatole** : bouton « Écouter Anatole » en haut, la page est lue en français par la voix du navigateur.
 - **Progression sauvegardée** : après un rafraîchissement, « Reprendre la mission ».
 - **Mode parent** (bouton en bas, protégé par le code) : prénoms, cachettes, code secret, remise à zéro. Tout est enregistré sur l'appareil.
@@ -68,6 +69,8 @@ Projet familial non officiel, sans lien avec les auteurs ou l'éditeur d'Anatole
 | 15 | La devinette de la nuit | La lettre N | Дешифратор №1 (буквы) |
 | 16 | La dernière page | L'âge | Дешифратор №2 (символы) + записка с ключом |
 | 17 | Le message secret (шифровка на сайте) | тайник библиотеки | Библиотека: книги и игра для именинника |
+
+Перед первой загадкой — «Fondation du club»: дети придумывают название клуба, прозвища, пароль и секретный стук; дальше сайт зовёт их по прозвищам. В конце: стук в дверь детской секретным кодом, пароль клуба на сайте открывает «Projet X», на экране подарков — «membres officiels du club», раздайте карточки и значки из журнала.
 
 Финал: шифровка на сайте (дешифратор №2 даёт букву-ключ из записки, дешифратором №1 читаем тайник библиотеки) → «BRAVO, LA BANDE ! VOUS AVEZ TROUVÉ LE PROJET X !» → экран с сюрпризом: библиотека для именинника и набор LEGO для каждого.
 
