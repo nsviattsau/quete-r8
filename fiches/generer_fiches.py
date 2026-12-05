@@ -84,11 +84,11 @@ ROWS=[  # page, énigme, réponse, contenu, cachette par défaut
  (10, "СТРОЙКА 2 · La pelleteuse (Technic 42233), 5 min", "—", "—", "—"),
  (11, "Encore des lettres (L M M J V S ?)", "D", "Карточка моста, часть 1", "Boîte à jouets"),
  (12, "Qui vit dans la rivière ?", "Le poisson", "Карточка моста, часть 2", "Derrière un rideau"),
- (13, "Les piliers du pont", "4", "Картонная дорога", "Sous le lit d'un enfant"),
+ (13, "Les piliers du pont", "4", "Картонная дорога", "Dans le panier à linge"),
  (14, "СТРОЙКА 3 · Le pont de Léonard (Kapla), 15 min", "—", "—", "—"),
  (15, "La devinette de la nuit", "La lettre N", "Дешифратор №1 (буквы)", "Sous le paillasson"),
  (16, "La dernière page", "L'âge", "Дешифратор №2 (символы) + записка с ключом", "Tiroir du bureau"),
- (17, "Le message secret (шифровка на сайте)", "тайник библиотеки", "Библиотека: книги и игра для именинника", "Armoire de la chambre"),
+ (17, "Le message secret (шифровка на сайте)", "тайник библиотеки", "Библиотека: книги и игра для именинника", "Dans le lit (детская)"),
 ]
 rows="".join(f'<tr class="{"m" if r[2]=="—" else ""}"><td>{r[0]}</td><td>{html.escape(r[1])}</td><td>{html.escape(r[2])}</td><td>{html.escape(r[3])}</td><td>{html.escape(r[4])}</td><td class="box"></td></tr>' for r in ROWS)
 LABELS=["Sac n°1 · Le camion-benne","Sac n°2 · Le camion-benne","Sac n°3 · Le camion-benne","Notice du camion-benne",

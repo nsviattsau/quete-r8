@@ -190,7 +190,7 @@ const RIDDLES={
   answers:["La grenouille","Le poisson","Le canard"], ok:1, hide:"Derrière un rideau du salon",
   hint:"La grenouille et le canard ont des pattes, et le canard respire hors de l'eau."},
  arches:{title:"Les piliers du pont", text:"Un pont a 5 piliers sur une ligne. Entre deux piliers, il y a une arche. Combien d'arches a le pont ?",
-  answers:["4","5","6"], ok:0, hide:"Sous le lit d'Anatole (le lit d'un enfant)",
+  answers:["4","5","6"], ok:0, hide:"Dans le panier à linge",
   hint:"Dessinez 5 traits debout et comptez les espaces entre eux."},
  roues:{title:"Le garage du chantier", text:"Dans le garage du chantier, il y a des vélos et des voitures. Anatole compte 3 véhicules et 10 roues en tout. Combien y a-t-il de voitures ?",
   answers:["1","2","3"], ok:1, hide:"Dans le placard de la cuisine, en bas",
@@ -268,7 +268,7 @@ function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
 })();
 /* Le message secret : cachette du Projet X (bibliothèque), codée avec le décodeur n°1. */
 const K_LIB="anatole-bibli-v1";
-let LIB=Object.assign({hide:"Dans l'armoire de la chambre",key:"D"},lsGet(K_LIB,{}));
+let LIB=Object.assign({hide:"Dans le lit",key:"D"},lsGet(K_LIB,{}));
 const RING="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 function encode(txt,key){const sh=(RING.indexOf(key)-RING.indexOf("A")+36)%36;
   return txt.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim().split(" ").map(w=>[...w].map(c=>RING[(RING.indexOf(c)+sh)%36]).join(""));}
