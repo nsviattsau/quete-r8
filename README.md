@@ -61,8 +61,8 @@ Projet familial non officiel, sans lien avec les auteurs ou l'éditeur d'Anatole
 | 8 | Le garage du chantier (3 véhicules, 10 roues) | 2 voitures | Пакетик №3 экскаватора |
 | 9 | Les camions du chantier (1, 2, 4, 7, 11, ?) | 16 | Инструкция экскаватора |
 | **10** | **Стройка 2 · La pelleteuse (Technic 42233), 5 min** | — | — |
-| 11 | Encore des lettres (L M M J V S ?) | D | Карточка моста, часть 1 |
-| 12 | Qui vit dans la rivière ? | Le poisson | Карточка моста, часть 2 |
+| 11 | Encore des lettres (L M M J V S ?) | D | Карточка моста, часть 1 + дощечки 10–13 |
+| 12 | Qui vit dans la rivière ? | Le poisson | Карточка моста, часть 2 + дощечки 14–18 |
 | 13 | Les piliers du pont | 4 | Картонная дорога |
 | **14** | **Стройка 3 · Le pont de Léonard (Kapla), 15 min** | — | — |
 | 15 | La devinette de la nuit | La lettre N | Дешифратор №1 (буквы) |
@@ -73,7 +73,7 @@ Projet familial non officiel, sans lien avec les auteurs ou l'éditeur d'Anatole
 
 **Инструкции LEGO:** Technic 42233 — бумажные инструкции из коробки (самосвал и экскаватор, целиком). Детали каждой модели заранее разложить на 3 пакетика.
 
-**Мост Леонардо:** 18 дощечек Капла с цветными наклейками (красные, жёлтые, зелёные, оранжевые). Схема с картинками к каждому шагу: [davinci_bridge.pdf](https://www.washoecountylibrary.us/_files/pdf/activities/davinci_bridge.pdf) (Washoe County Library, на английском) — распечатать. Шаги 1–4 взрослый делает до игры, шаги 5–10 дети делают по французской карточке из нашего PDF. Мост собирают плоским и придерживают, потом он сам поднимается. Собрать целиком один раз заранее.
+**Мост Леонардо:** 18 дощечек Капла с цветными наклейками (красные, жёлтые, зелёные, оранжевые). Схема с картинками к каждому шагу: [davinci_bridge.pdf](https://www.washoecountylibrary.us/_files/pdf/activities/davinci_bridge.pdf) (Washoe County Library, на английском) — распечатать. Шаги 1–4 (дощечки 1–9) взрослый делает до игры. Дощечки 10–13 лежат в тайнике с первой половиной карточки, 14–18 — со второй; шаги 5–10 дети делают по французской карточке из нашего PDF. Мост собирают плоским и придерживают, потом он сам поднимается. Собрать целиком один раз заранее.
 
 **Правила:** ошибка отбрасывает на страницу назад, но никогда за пройденную стройку. Подсказка стоит бонусного вопроса. Таймер только для поддержки, без штрафа.
 
