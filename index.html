@@ -522,15 +522,15 @@ function codePage(){
   <h2>Le message secret</h2>
   <p class="msg">Anatole a écrit où se cache le Projet X… mais en code ! Prenez un crayon et suivez les étapes :</p>
   <ol class="todo">
-   <li>Avec le <b>décodeur n°2</b> (les symboles), lisez le papier codé : il vous donne la <b>lettre-clé</b>.</li>
-   <li>Tournez le <b>décodeur n°1</b> pour mettre le <b>A rouge</b> en face de la lettre-clé <b>noire</b>.</li>
+   <li>Avec le <b>décodeur n°2</b> (les symboles), lisez le papier codé : il vous donne une lettre, la <b>lettre-clé</b>. Elle dit comment régler le décodeur n°1.</li>
+   <li>Tournez le <b>décodeur n°1</b> pour mettre le <b>A rouge</b> juste en face de la lettre-clé <b>noire</b>. Ne bougez plus la roue !</li>
    <li>Pour chaque lettre noire du message, écrivez la lettre <b>rouge</b> qui est en face.</li>
    <li>Allez-y ! Mais la porte ne s'ouvre qu'avec le code secret du club : <b>${KNOCKS[club.knock]||KNOCKS[0]}</b>.</li>
   </ol>
   <div class="cipher">${words.map(w=>`<span>${w}</span>`).join("")}</div>
   <div class="hint" id="hintZone"><button class="hint-btn" id="hintBtn" type="button">Besoin d'aide ?</button></div>
   <button class="big green" id="found" type="button">On a trouvé le Projet X !</button>`);
-  document.getElementById("hintBtn").onclick=()=>{document.getElementById("hintZone").innerHTML=`<div class="hint-text"><small>Indice</small>La lettre-clé est <b>${LIB.key}</b>. Exemple : la lettre noire <b>${RING[(RING.indexOf("A")+RING.indexOf(LIB.key)-RING.indexOf("A"))%36]}</b> devient le <b>A</b> rouge.</div>`;};
+  document.getElementById("hintBtn").onclick=()=>{document.getElementById("hintZone").innerHTML=`<div class="hint-text"><small>Indice</small>La lettre-clé est <b>${LIB.key}</b> : le A rouge doit être en face du ${LIB.key} noir. La première lettre du message est <b>${words[0][0]}</b> : la lettre rouge en face d'elle, c'est <b>${RING[(RING.indexOf(words[0][0])-(RING.indexOf(LIB.key)-RING.indexOf("A"))+36)%36]}</b>.</div>`;};
   document.getElementById("found").onclick=passPage;
 }
 /* Le mot de passe du club ouvre le Projet X. */
