@@ -124,7 +124,7 @@ button{font:inherit;cursor:pointer}
     <div class="head-right"><div class="step" id="stepLabel"></div><button class="voice" id="voiceBtn" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="voiceLbl">Écouter Anatole</span></button></div>
   </header>
   <div class="ruler" aria-hidden="true"><i id="bar"></i></div>
-  <div class="ruler-label" id="barLabel">Énigmes : 0 / 15 · Constructions : 0 / 4</div>
+  <div class="ruler-label" id="barLabel">Énigmes : 0 / 15 · Constructions : 0 / 5</div>
   <main class="page" id="page" aria-live="polite"></main>
   <button class="link" id="parentBtn" type="button">Mode parent</button>
 </div>
@@ -222,9 +222,12 @@ const OOPS=["Oh non, encore une catastrophe !","Patatras ! La boîte est tombée
 
 /* Missions de construction : LEGO Technic 42233 (camion-benne + pelleteuse), LEGO Classic 11037, Kapla. */
 const MISSIONS=[
- {title:"Le chantier", min:3, story:"Pour charger les pièces de ma fusée et les emporter jusqu'à la base de lancement, il me faut une pelleteuse et un camion-benne. Mais ils sont en morceaux !",
-  todo:["Formez deux équipes : une construit le camion-benne, l'autre la pelleteuse.","Chaque équipe prend son sac et sa notice.","Le test : la pelleteuse dépose une petite pièce dans la benne du camion !","Gardez bien le camion : il devra traverser le pont !"],
-  check:"L'adulte vérifie que les deux engins sont complets et que la pelleteuse a chargé le camion."},
+ {title:"Le camion-benne", min:5, story:"Pour emporter les pièces de ma fusée jusqu'à la base de lancement, il me faut un camion-benne. Mais il est en morceaux !",
+  todo:["Ouvrez le sac du camion-benne.","Suivez la notice et construisez le camion ensemble. Chacun pose des pièces à son tour !","Vérifiez que la benne bascule et que les roues tournent.","Gardez bien le camion : il devra traverser le pont !"],
+  check:"L'adulte vérifie que le camion-benne est complet et qu'il roule."},
+ {title:"La pelleteuse", min:5, story:"Il faut maintenant charger les pièces dans le camion. Pour ça, il me faut ma pelleteuse… en morceaux, elle aussi !",
+  todo:["Ouvrez le sac de la pelleteuse.","Suivez la notice et construisez la pelleteuse ensemble.","Le test : la pelleteuse dépose une petite pièce dans la benne du camion !"],
+  check:"L'adulte vérifie que la pelleteuse est complète et qu'elle a chargé le camion."},
  {title:"Le pilote", min:3, story:"Une fusée sans pilote, ça ne décolle pas ! Mon astronaute s'est complètement démonté…",
   todo:["Ouvrez le sac de l'astronaute.","Assemblez les deux morceaux de la notice.","Construisez l'astronaute. Chacun pose au moins une pièce !"],
   check:"L'adulte vérifie que l'astronaute est complet et que chacun a posé une pièce."},
@@ -239,22 +242,23 @@ const MISSIONS=[
 const CHAPTERS=["Le chantier","Le pilote","Le pont","La fusée","La surprise"];
 const ROUTE=[
  {c:0,r:"secret",find:"Le sac du camion-benne"},
- {c:0,r:"escargot",find:"Le sac de la pelleteuse"},
- {c:0,r:"mois",find:"La notice du camion-benne"},
- {c:0,r:"garage",find:"La notice de la pelleteuse"},
+ {c:0,r:"escargot",find:"La notice du camion-benne"},
  {c:0,m:0},
+ {c:0,r:"mois",find:"Le sac de la pelleteuse"},
+ {c:0,r:"garage",find:"La notice de la pelleteuse"},
+ {c:0,m:1},
  {c:1,r:"miroir",find:"Le sac de l'astronaute"},
  {c:1,r:"engrenage",find:"La notice de l'astronaute, morceau 1"},
  {c:1,r:"saturne",find:"La notice de l'astronaute, morceau 2"},
- {c:1,m:1},
+ {c:1,m:2},
  {c:2,r:"jours",find:"La fiche du pont, morceau 1"},
  {c:2,r:"poisson",find:"La fiche du pont, morceau 2"},
  {c:2,r:"arches",find:"La route en carton"},
- {c:2,m:2},
+ {c:2,m:3},
  {c:3,r:"roues",find:"Le sac n°1 de la fusée"},
  {c:3,r:"compte",find:"Le sac n°2 de la fusée"},
  {c:3,r:"fusee",find:"La notice de la fusée"},
- {c:3,m:3},
+ {c:3,m:4},
  {c:4,r:"age",find:"Un set LEGO pour chaque membre de la bande… et un mot d'Anatole !"},
  {c:4,r:"livre",find:"La bibliothèque d'Anatole : les livres et un jeu pour {bday} !"}
 ];
