@@ -215,7 +215,7 @@ const BONUS=[
 ];
 const OOPS=["Oh non, encore une catastrophe !","Patatras ! La boîte est tombée !","Oups ! Le carnet a pris l'eau !","Badaboum ! Tout s'est renversé !"];
 
-/* Missions de construction : LEGO Technic 42233 (camion-benne, pelleteuse) et pont de Léonard en Kapla. */
+/* Missions de construction : LEGO Technic 42233 (camion-benne, pelleteuse) et un pont en briques DUPLO. */
 const MISSIONS=[
  {title:"Le camion-benne", min:5, story:"Pour transporter le Projet X, il me faut un camion-benne. Mais il est en morceaux !",
   todo:["Ouvrez les 3 sacs du camion-benne.","Suivez la notice et construisez le camion ensemble. Chacun pose des pièces à son tour !","Vérifiez que la benne bascule et que les roues tournent.","Gardez bien le camion : il devra traverser le pont !"],
@@ -223,9 +223,9 @@ const MISSIONS=[
  {title:"La pelleteuse", min:5, story:"Il faut maintenant charger le camion. Pour ça, il me faut ma pelleteuse… en morceaux, elle aussi !",
   todo:["Ouvrez les 3 sacs de la pelleteuse.","Suivez la notice et construisez la pelleteuse ensemble.","Le test : la pelleteuse dépose une petite pièce dans la benne du camion !"],
   check:"L'adulte vérifie que la pelleteuse est complète et qu'elle a chargé le camion."},
- {title:"Le pont de Léonard", min:15, story:"Une rivière nous sépare de la cachette du Projet X ! J'ai commencé un pont magique, sans clou et sans colle, inventé par Léonard de Vinci. Mais je n'ai pas réussi à le finir.",
-  todo:["Assemblez les deux morceaux de la fiche du pont et préparez les planches trouvées (10 à 18).","Continuez le pont avec les étapes 5 à 10 : regardez les images de la grande fiche. Une personne tient le pont à plat, une autre pose les planches.","Posez la route en carton sur le pont et faites passer le camion-benne chargé !"],
-  check:"L'adulte vérifie que le pont tient tout seul et que le camion-benne a traversé."}
+ {title:"Le pont", min:10, story:"Une rivière nous sépare de la cachette du Projet X ! Il faut construire un pont assez solide pour mon camion-benne.",
+  todo:["Ouvrez les 2 sacs de briques et assemblez les deux morceaux de la fiche du défi.","Construisez un pilier de chaque côté de la rivière, puis le tablier d'un pilier à l'autre. Les briques ne touchent pas l'eau !","Posez la route en carton et faites passer le camion-benne chargé !"],
+  check:"L'adulte vérifie que le pont tient et que le camion-benne a traversé sans tomber dans l'eau."}
 ];
 /* Parcours : 4 chapitres. r = énigme (id), find = ce qu'il y a dans la cachette ; m = mission. */
 const CHAPTERS=["Le camion-benne","La pelleteuse","Le pont","Les décodeurs"];
@@ -240,8 +240,8 @@ const ROUTE=[
  {c:1,r:"roues",find:"Le sac n°3 de la pelleteuse"},
  {c:1,r:"compte",find:"La notice de la pelleteuse"},
  {c:1,m:1},
- {c:2,r:"jours",find:"La fiche du pont, morceau 1, et les planches 10 à 13"},
- {c:2,r:"poisson",find:"La fiche du pont, morceau 2, et les planches 14 à 18"},
+ {c:2,r:"jours",find:"Le sac de briques n°1 et la fiche du défi, morceau 1"},
+ {c:2,r:"poisson",find:"Le sac de briques n°2 et la fiche du défi, morceau 2"},
  {c:2,r:"arches",find:"La route en carton"},
  {c:2,m:2},
  {c:3,r:"lettren",find:"Le décodeur n°1 d'Anatole : la roue aux lettres noires et rouges. Gardez-le bien !"},
