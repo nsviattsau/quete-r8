@@ -7,9 +7,10 @@ Quête d'anniversaire interactive pour enfants (6–8 ans), dans l'esprit des av
 - Bonne réponse : tampon « Très bien ! » et la cachette de la pièce s'affiche.
 - Indice : chaque page propose un indice, mais celui qui le prend doit ensuite répondre à une question bonus.
 - Mauvaise réponse : « Oh non, encore une catastrophe ! », et on recule d'une page.
-- **4 chapitres, 14 énigmes, 4 constructions** : le tout-terrain et la fusée (LEGO Classic 11036 et 11037), le pilote, le pont de Léonard en Kapla. Les cachettes contiennent les sacs de briques et les morceaux de notice. Un adulte valide chaque construction avec son code secret, le chrono ne pénalise jamais.
+- **4 chapitres, 13 énigmes, 3 constructions et un message codé** : le camion-benne et la pelleteuse (LEGO Technic 42233, 3 sacs + 1 notice chacun), un pont en briques DUPLO, puis deux décodeurs pour lire où se cache le Projet X (la bibliothèque d'Anatole).
 - **Un seul rôle, le lecteur** : à chaque page, un autre enfant lit la question à voix haute et appuie sur la réponse. Tout le reste se fait ensemble. De 2 à 4 enfants, à choisir au début. Pas de points ni de classement.
 - **Fiches à imprimer** : [fiches/fiches-a-imprimer.pdf](fiches/fiches-a-imprimer.pdf).
+- **Le club** : avant la première énigme, la bande fonde son club (nom, surnoms, mot de passe, code secret pour frapper). À la fin, le mot de passe ouvre le Projet X et chacun devient membre officiel du club.
 - **Voix d'Anatole** : bouton « Écouter Anatole » en haut, la page est lue en français par la voix du navigateur.
 - **Progression sauvegardée** : après un rafraîchissement, « Reprendre la mission ».
 - **Mode parent** (bouton en bas, protégé par le code) : prénoms, cachettes, code secret, remise à zéro. Tout est enregistré sur l'appareil.
@@ -45,36 +46,37 @@ Projet familial non officiel, sans lien avec les auteurs ou l'éditeur d'Anatole
 
 ## Маршрут на сайте
 
-**Распечатать:** [fiches/fiches-a-imprimer.pdf](fiches/fiches-a-imprimer.pdf) — таблица подготовки, карточка моста Леонардо на французском, шаги 5–10 (2 части), этикетки для пакетиков, картонная дорога.
+**Распечатать:** [fiches/fiches-a-imprimer.pdf](fiches/fiches-a-imprimer.pdf) — таблица подготовки, карточка «Le défi du pont» для моста из Duplo (2 части), этикетки для пакетиков, картонная дорога.
 
-«Проект X» Анатоля — ракета. 4 главы, 14 загадок, 4 стройки, около часа. Каждая загадка ведёт к тайнику, где лежит пакетик деталей или кусок инструкции. Играют от 2 до 4 детей (число выбирается при старте). Одна роль — чтец: на каждой странице читает следующий ребёнок по кругу, ищут и строят все вместе.
+«Проект X» Анатоля — его секретная библиотека (подарок имениннику). 4 главы: самосвал, экскаватор, мост, дешифраторы. 13 загадок, 3 стройки и шифровка, около часа. Каждая загадка ведёт к тайнику, где лежит пакетик деталей или кусок инструкции. Играют от 2 до 4 детей (число выбирается при старте). Одна роль — чтец: на каждой странице читает следующий ребёнок по кругу, ищут и строят все вместе.
 
 | Стр. | Задание | Ответ | Что в тайнике |
 |---|---|---|---|
-| 1 | Шифр A=1: 12 · 21 · 14 · 5 | LUNE | Пакетик №1 внедорожника |
-| 2 | Дом на спине, блестящий след | L'escargot | Пакетик №2 внедорожника |
-| 3 | J F M A M J ? | J | Инструкция внедорожника, часть 1 |
-| 4 | Красная левее синей, зелёная правее синей | La bleue | Инструкция внедорожника, часть 2 |
-| **5** | **Стройка 1: внедорожник (LEGO 11036, off-roader)** | код взрослого | машинку сохранить для моста |
-| 6 | Отзеркаленные цифры 1, 2, 3, 4, ? | 5 | Пакетик астронавта |
-| 7 | Зубы, но не кусается | L'engrenage | Инструкция астронавта, часть 1 |
-| 8 | Кольца, но не на пальцах | Saturne | Инструкция астронавта, часть 2 |
-| **9** | **Стройка 2: астронавт (LEGO 11037)** | код взрослого | каждый ставит хотя бы одну деталь |
-| 10 | L M M J V S ? | D | Карточка моста, часть 1 |
-| 11 | Живёт в воде, без лап | Le poisson | Карточка моста, часть 2 |
-| 12 | 5 опор, сколько арок? | 4 | Картонная дорога |
-| **13** | **Стройка 3: мост Леонардо из Капла** | код взрослого | астронавт переходит пешком, внедорожник едет по картонной дороге |
-| 14 | 3 машинки по 4 колеса | 12 | Пакетик №1 ракеты |
-| 15 | 10, 8, 6, 4, ? | 2 | Пакетик №2 ракеты |
-| 16 | S · É · U · F · E | FUSÉE | Инструкция ракеты |
-| **17** | **Стройка 4: ракета (LEGO 11037)**, затем «Décollage !» | код взрослого | |
-| 18 | Je monte et ne redescends jamais | L'âge | Наборы LEGO каждому + «библиотека Анатоля» для именинника (книги и игра) |
+| 1 | Le mot secret | LUNE | Пакетик №1 самосвала |
+| 2 | La devinette du jardin | L'escargot | Пакетик №2 самосвала |
+| 3 | La suite mystère (J F M A M J ?) | J | Пакетик №3 самосвала |
+| 4 | Le garage d'Anatole | La bleue | Инструкция самосвала |
+| **5** | **Стройка 1 · Le camion-benne (Technic 42233), 5 min** | — | — |
+| 6 | Les chiffres à l'envers | 5 | Пакетик №1 экскаватора |
+| 7 | L'invention | L'engrenage | Пакетик №2 экскаватора |
+| 8 | Le garage du chantier (3 véhicules, 10 roues) | 2 voitures | Пакетик №3 экскаватора |
+| 9 | Les camions du chantier (1, 2, 4, 7, 11, ?) | 16 | Инструкция экскаватора |
+| **10** | **Стройка 2 · La pelleteuse (Technic 42233), 5 min** | — | — |
+| 11 | Encore des lettres (L M M J V S ?) | D | Пакетик Duplo №1 + карточка «défi», часть 1 |
+| 12 | Qui vit dans la rivière ? | Le poisson | Пакетик Duplo №2 + карточка «défi», часть 2 |
+| 13 | Les piliers du pont | 4 | Картонная дорога |
+| **14** | **Стройка 3 · Le pont en DUPLO, 10 min** | — | — |
+| 15 | La devinette de la nuit | La lettre N | Дешифратор №1 (буквы) |
+| 16 | La dernière page | L'âge | Дешифратор №2 (символы) + записка с ключом |
+| 17 | Le message secret (шифровка на сайте) | тайник библиотеки | Библиотека: книги и игра для именинника |
 
-Финал: «BRAVO, LA BANDE ! VOUS AVEZ RÉPARÉ LE PROJET X !», затем экран с сюрпризом: набор LEGO для каждого и «библиотека Анатоля» — подарок именинника, которого выбирают при старте.
+Перед первой загадкой — «Fondation du club»: дети придумывают название клуба, прозвища, пароль и секретный стук; дальше сайт зовёт их по прозвищам. В конце: стук в дверь детской секретным кодом, пароль клуба на сайте открывает «Projet X», на экране подарков — «membres officiels du club», раздайте карточки и значки из журнала.
 
-**Инструкции LEGO** (бесплатно, распечатать страницы нужной модели): [11036 Creative Vehicles](https://www.lego.com/fr-fr/service/building-instructions/11036), [11037 Les planètes créatives](https://www.lego.com/fr-fr/service/building-instructions/11037). Детали каждой модели заранее разложить по пакетикам.
+Финал: шифровка на сайте (дешифратор №2 даёт букву-ключ из записки, дешифратором №1 читаем тайник библиотеки) → «BRAVO, LA BANDE ! VOUS AVEZ TROUVÉ LE PROJET X !» → экран с сюрпризом: библиотека для именинника и набор LEGO для каждого.
 
-**Мост Леонардо:** 18 дощечек Капла с цветными наклейками (красные, жёлтые, зелёные, оранжевые). Схема с картинками к каждому шагу: [davinci_bridge.pdf](https://www.washoecountylibrary.us/_files/pdf/activities/davinci_bridge.pdf) (Washoe County Library, на английском) — распечатать. Шаги 1–4 взрослый делает до игры, шаги 5–10 дети делают по французской карточке из нашего PDF. Мост собирают плоским и придерживают, потом он сам поднимается. Собрать целиком один раз заранее.
+**Инструкции LEGO:** Technic 42233 — бумажные инструкции из коробки (самосвал и экскаватор, целиком). Детали каждой модели заранее разложить на 3 пакетика.
+
+**Мост из Duplo:** «река» на полу чуть уже самой длинной детали Duplo; пакетик №1 — кирпичики для двух опор, №2 — длинные детали для настила; дети строят по карточке «Le défi du pont» из нашего PDF (стр. 2), сверху кладут картонную дорогу, и самосвал проезжает.
 
 **Правила:** ошибка отбрасывает на страницу назад, но никогда за пройденную стройку. Подсказка стоит бонусного вопроса. Таймер только для поддержки, без штрафа.
 

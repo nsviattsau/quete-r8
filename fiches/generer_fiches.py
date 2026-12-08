@@ -72,29 +72,28 @@ def top_svg():
 <text x="176" y="20" fill="#5a3d1a">traverse</text></svg>'''
 
 ROWS=[  # page, énigme, réponse, contenu, cachette par défaut
- (1,"Le mot secret","LUNE","Пакетик №1 внедорожника","Sous un coussin du canapé"),
- (2,"La devinette du jardin","L'escargot","Пакетик №2 внедорожника","Dans le panier à chaussures"),
- (3,"La suite mystère (J F M A M J ?)","J","Инструкция внедорожника, часть 1","Derrière les livres de l'étagère"),
- (4,"Le garage d'Anatole","La bleue","Инструкция внедорожника, часть 2","Sous le tapis de l'entrée"),
- (5,"СТРОЙКА 1 · Le tout-terrain (LEGO 11036)","—","—","—"),
- (6,"Les chiffres à l'envers","5","Пакетик астронавта","Sous la nappe"),
- (7,"L'invention","L'engrenage","Инструкция астронавта, часть 1","Salle de bain, serviettes"),
- (8,"La planète au chapeau","Saturne","Инструкция астронавта, часть 2","Dans le panier à linge"),
- (9,"СТРОЙКА 2 · Le pilote (LEGO 11037)","—","—","—"),
- (10,"Encore des lettres (L M M J V S ?)","D","Карточка моста, часть 1","Boîte à jouets"),
- (11,"Qui vit dans la rivière ?","Le poisson","Карточка моста, часть 2","Derrière un rideau"),
- (12,"Les piliers du pont","4","Картонная дорога","Sous le lit d'un enfant"),
- (13,"СТРОЙКА 3 · Le pont de Léonard (Kapla)","—","—","—"),
- (14,"Le calcul de roues","12","Пакетик №1 ракеты","Placard de la cuisine"),
- (15,"Le compte à rebours","2","Пакетик №2 ракеты","Tiroir de la cuisine"),
- (16,"Le mot mélangé","FUSÉE","Инструкция ракеты","Derrière la porte du salon"),
- (17,"СТРОЙКА 4 · La fusée (LEGO 11037)","—","—","—"),
- (18,"La dernière page","L'âge","LEGO каждому + книги и игра имениннику","La grande boîte, salon"),
+ (1, "Le mot secret", "LUNE", "Пакетик №1 самосвала", "Sous un coussin du canapé"),
+ (2, "La devinette du jardin", "L'escargot", "Пакетик №2 самосвала", "Panier à chaussures"),
+ (3, "La suite mystère (J F M A M J ?)", "J", "Пакетик №3 самосвала", "Derrière les livres de l'étagère"),
+ (4, "Le garage d'Anatole", "La bleue", "Инструкция самосвала", "Sous le tapis de l'entrée"),
+ (5, "СТРОЙКА 1 · Le camion-benne (Technic 42233), 5 min", "—", "—", "—"),
+ (6, "Les chiffres à l'envers", "5", "Пакетик №1 экскаватора", "Sous la nappe"),
+ (7, "L'invention", "L'engrenage", "Пакетик №2 экскаватора", "Salle de bain, serviettes"),
+ (8, "Le garage du chantier (3 véhicules, 10 roues)", "2 voitures", "Пакетик №3 экскаватора", "Placard de la cuisine"),
+ (9, "Les camions du chantier (1, 2, 4, 7, 11, ?)", "16", "Инструкция экскаватора", "Tiroir de la cuisine"),
+ (10, "СТРОЙКА 2 · La pelleteuse (Technic 42233), 5 min", "—", "—", "—"),
+ (11, "Encore des lettres (L M M J V S ?)", "D", "Пакетик Duplo №1 + карточка, часть 1", "Boîte à jouets"),
+ (12, "Qui vit dans la rivière ?", "Le poisson", "Пакетик Duplo №2 + карточка, часть 2", "Derrière un rideau"),
+ (13, "Les piliers du pont", "4", "Картонная дорога", "Dans le panier à linge"),
+ (14, "СТРОЙКА 3 · Le pont en DUPLO, 10 min", "—", "—", "—"),
+ (15, "La devinette de la nuit", "La lettre N", "Дешифратор №1 (буквы)", "Sous le paillasson"),
+ (16, "La dernière page", "L'âge", "Дешифратор №2 (символы) + записка с ключом", "Tiroir du bureau"),
+ (17, "Le message secret (шифровка на сайте)", "тайник библиотеки", "Библиотека: книги и игра для именинника", "Dans le lit (детская)"),
 ]
 rows="".join(f'<tr class="{"m" if r[2]=="—" else ""}"><td>{r[0]}</td><td>{html.escape(r[1])}</td><td>{html.escape(r[2])}</td><td>{html.escape(r[3])}</td><td>{html.escape(r[4])}</td><td class="box"></td></tr>' for r in ROWS)
-LABELS=["Sac n°1 · Le tout-terrain","Sac n°2 · Le tout-terrain","Notice du tout-terrain · morceau 1","Notice du tout-terrain · morceau 2",
- "Sac · L'astronaute","Notice de l'astronaute · morceau 1","Notice de l'astronaute · morceau 2","La route en carton",
- "Sac n°1 · La fusée","Sac n°2 · La fusée","Notice de la fusée","La boîte d'Anatole"]
+LABELS=["Sac n°1 · Le camion-benne","Sac n°2 · Le camion-benne","Sac n°3 · Le camion-benne","Notice du camion-benne",
+ "Sac n°1 · La pelleteuse","Sac n°2 · La pelleteuse","Sac n°3 · La pelleteuse","Notice de la pelleteuse",
+ "La route en carton","Décodeur n°1","Décodeur n°2 + le papier codé","La boîte d'Anatole"]
 labels="".join(f'<div class="lab"><small>Le carnet d\'Anatole</small>{html.escape(l)}</div>' for l in LABELS)
 def road():
     dash="".join(f'<rect x="{10+i*30}" y="27" width="18" height="4" fill="#fff"/>' for i in range(9))
@@ -125,34 +124,34 @@ ul,ol{{margin:1mm 0 2mm;padding-left:5mm}} li{{margin:.6mm 0}}
 <table><tr><th>Стр.</th><th>Загадка / стройка</th><th>Ответ</th><th>Что положить в тайник</th><th>Тайник по умолчанию</th><th>✓</th></tr>{rows}</table>
 <h3>Что подготовить</h3>
 <ul>
-<li><b>LEGO 11036</b> (внедорожник / off-roader) и <b>11037</b> (астронавт и ракета): инструкции бесплатно на lego.com → Service → Building instructions → номер набора. Распечатайте страницы нужной модели. Инструкции внедорожника и астронавта разрежьте пополам (2 части), ракету оставьте целой.</li>
-<li>По инструкции разложите детали каждой модели по пакетикам (внедорожник и ракета — на 2 пакетика, астронавт — 1). Наклейте этикетки со страницы 3.</li>
-<li><b>Мост Леонардо:</b> распечатайте схему с картинками (davinci_bridge.pdf, Washoe County Library, ссылка в README) — дети смотрят на картинки. 18 дощечек Капла пометьте цветными наклейками как на схеме: красные, жёлтые, зелёные, оранжевые. До игры сделайте сами <b>шаги 1–4</b> (это «fondations» Анатоля) и разберите обратно стопкой рядом — или оставьте собранными. Карточку на французском (стр. 2) разрежьте пополам: шаги 5–7 и 8–10. Обязательно соберите мост целиком один раз заранее.</li>
+<li><b>LEGO Technic 42233</b> (самосвал и экскаватор): разберите модели, детали каждой разложите на <b>3 пакетика</b>; бумажные инструкции из коробки — каждую целиком в свой тайник. Наклейте этикетки со страницы 3.</li>
+<li><b>Дешифраторы:</b> круг с буквами — в тайник стр. 15, круг с символами вместе с запиской — в тайник стр. 16. Записка: «Placez le A en face du» + символ, который выберете, и ниже символ, стоящий напротив буквы-ключа (по умолчанию <b>D</b>). Ключ и тайник библиотеки задаются в «Mode parent», там же видно, как выглядит шифровка.</li>
+<li><b>Мост из Duplo:</b> отметьте на полу «реку» (синяя лента или полотенце) шириной чуть меньше самой длинной детали Duplo, которая у вас есть. Детали разложите в 2 пакетика: №1 — кирпичики для двух опор, №2 — длинные кирпичи или пластины для настила. Карточку «Le défi du pont» (стр. 2) разрежьте пополам и положите половинки к пакетикам. Проверьте заранее, что самосвал проезжает по мосту с картонной дорогой.</li>
 <li><b>Картонная дорога</b> (стр. 4): наклейте две полоски на картон и соедините скотчем.</li>
-<li>Коробка «La boîte d'Anatole» для находок. В «grande boîte» — наборы LEGO для каждого ребёнка, рядом отдельно «bibliothèque d'Anatole»: книги и игра для именинника.</li>
+<li>Коробка «La boîte d'Anatole» для находок. Библиотека (книги и игра для именинника) — в тайнике из шифровки. Наборы LEGO для каждого ребёнка вручаете на экране с сюрпризом.</li>
 </ul>
 </section>
 
 <section class="page">
-<div class="card"><div class="tag">Fiche du pont · morceau 1/2</div>
-<h2>Le pont de Léonard de Vinci</h2>
-<p class="big">Pas de clou, pas de colle ! Anatole a déjà fait les étapes 1 à 4. Regardez les images de la grande fiche et continuez. Une personne tient le pont à plat, une autre pose les planches.</p>
-<ol class="steps" start="5">
-<li><b>Appuyez</b> sur le pont pour le tenir à plat. Posez les planches 10 et 11 <span class="dot" style="background:#f2b632"></span> <b>jaunes</b> sur la planche <span class="dot" style="background:#e8892b"></span> orange, entre les planches <span class="dot" style="background:#d1283a"></span> rouges du bord et celles du milieu.</li>
-<li>Glissez la planche 12 <span class="dot" style="background:#1f8a4c"></span> <b>verte</b> entre les rouges et les jaunes : <b>sous</b> les rouges, <b>sur</b> les jaunes.</li>
-<li>Glissez la planche 13 <span class="dot" style="background:#e8892b"></span> <b>orange</b> <b>sous</b> les jaunes, à côté de la verte (bien parallèle).</li>
-</ol>
+<div class="card"><div class="tag">Fiche du défi · morceau 1/2</div>
+<h2>Le défi du pont</h2>
+<p class="big">Le camion-benne doit traverser la rivière ! Construisez :</p>
+<ol class="steps"><li>un <b>pilier</b> de chaque côté de la rivière (les briques ne touchent pas l'eau !) ;</li><li>le <b>tablier</b> : de longues briques ou des plaques posées d'un pilier à l'autre ;</li><li>puis posez la <b>route en carton</b> dessus.</li></ol>
+<svg viewBox="0 0 520 210" width="470" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans" font-size="13">
+<rect x="150" y="170" width="220" height="22" fill="#9cc7ef"/><text x="260" y="186" text-anchor="middle" fill="#1d3a8a">la rivière</text>
+<line x1="10" y1="170" x2="510" y2="170" stroke="#3a3a46" stroke-width="2"/>
+<g stroke="#5a3d1a" stroke-width="1.5">
+<rect x="60" y="148" width="88" height="22" rx="3" fill="#e05561"/><rect x="66" y="142" width="12" height="6" rx="2" fill="#e05561"/><rect x="88" y="142" width="12" height="6" rx="2" fill="#e05561"/><rect x="110" y="142" width="12" height="6" rx="2" fill="#e05561"/><rect x="132" y="142" width="12" height="6" rx="2" fill="#e05561"/><rect x="82" y="126" width="88" height="22" rx="3" fill="#f2b632"/><rect x="88" y="120" width="12" height="6" rx="2" fill="#f2b632"/><rect x="110" y="120" width="12" height="6" rx="2" fill="#f2b632"/><rect x="132" y="120" width="12" height="6" rx="2" fill="#f2b632"/><rect x="154" y="120" width="12" height="6" rx="2" fill="#f2b632"/><rect x="60" y="104" width="88" height="22" rx="3" fill="#1f8a4c"/><rect x="66" y="98" width="12" height="6" rx="2" fill="#1f8a4c"/><rect x="88" y="98" width="12" height="6" rx="2" fill="#1f8a4c"/><rect x="110" y="98" width="12" height="6" rx="2" fill="#1f8a4c"/><rect x="132" y="98" width="12" height="6" rx="2" fill="#1f8a4c"/><rect x="82" y="82" width="88" height="22" rx="3" fill="#5b8fd6"/><rect x="88" y="76" width="12" height="6" rx="2" fill="#5b8fd6"/><rect x="110" y="76" width="12" height="6" rx="2" fill="#5b8fd6"/><rect x="132" y="76" width="12" height="6" rx="2" fill="#5b8fd6"/><rect x="154" y="76" width="12" height="6" rx="2" fill="#5b8fd6"/><rect x="372" y="148" width="88" height="22" rx="3" fill="#e05561"/><rect x="378" y="142" width="12" height="6" rx="2" fill="#e05561"/><rect x="400" y="142" width="12" height="6" rx="2" fill="#e05561"/><rect x="422" y="142" width="12" height="6" rx="2" fill="#e05561"/><rect x="444" y="142" width="12" height="6" rx="2" fill="#e05561"/><rect x="350" y="126" width="88" height="22" rx="3" fill="#f2b632"/><rect x="356" y="120" width="12" height="6" rx="2" fill="#f2b632"/><rect x="378" y="120" width="12" height="6" rx="2" fill="#f2b632"/><rect x="400" y="120" width="12" height="6" rx="2" fill="#f2b632"/><rect x="422" y="120" width="12" height="6" rx="2" fill="#f2b632"/><rect x="372" y="104" width="88" height="22" rx="3" fill="#1f8a4c"/><rect x="378" y="98" width="12" height="6" rx="2" fill="#1f8a4c"/><rect x="400" y="98" width="12" height="6" rx="2" fill="#1f8a4c"/><rect x="422" y="98" width="12" height="6" rx="2" fill="#1f8a4c"/><rect x="444" y="98" width="12" height="6" rx="2" fill="#1f8a4c"/><rect x="350" y="82" width="88" height="22" rx="3" fill="#5b8fd6"/><rect x="356" y="76" width="12" height="6" rx="2" fill="#5b8fd6"/><rect x="378" y="76" width="12" height="6" rx="2" fill="#5b8fd6"/><rect x="400" y="76" width="12" height="6" rx="2" fill="#5b8fd6"/><rect x="422" y="76" width="12" height="6" rx="2" fill="#5b8fd6"/>
+<rect x="110" y="60" width="300" height="22" rx="3" fill="#e9c27a"/></g>
+<rect x="90" y="52" width="340" height="8" fill="#55595f"/><text x="260" y="44" text-anchor="middle" fill="#1d3a8a">la route en carton</text>
+<text x="104" y="200" text-anchor="middle" fill="#d1283a">pilier</text><text x="416" y="200" text-anchor="middle" fill="#d1283a">pilier</text>
+<text x="260" y="76" text-anchor="middle" fill="#3a3a46">le tablier</text></svg>
 </div>
 <hr class="cut">
-<div class="card"><div class="tag">Fiche du pont · morceau 2/2</div>
-<h2>La fin du pont</h2>
-<ol class="steps" start="8">
-<li>Planches 14 et 15 <span class="dot" style="background:#d1283a"></span> <b>rouges</b> : <b>sous</b> l'orange, <b>sur</b> la verte.</li>
-<li>Planche 16 <span class="dot" style="background:#1f8a4c"></span> <b>verte</b> : <b>sous</b> les rouges.</li>
-<li>Planches 17 et 18 <span class="dot" style="background:#d1283a"></span> <b>rouges</b> : <b>sous</b> la verte, <b>sur</b> l'orange.</li>
-</ol>
-<p class="big"><b>Le moment magique :</b> lâchez doucement le pont… il se lève tout seul ! Ensuite, faites traverser l'astronaute.</p>
-<p class="note">Truc : <b>sous</b> = on soulève un peu la planche du dessus pour glisser la nouvelle dessous.</p>
+<div class="card"><div class="tag">Fiche du défi · morceau 2/2</div>
+<h2>Astuces d'ingénieur</h2>
+<ul class="steps"><li>Croisez les briques comme dans un mur : une brique à cheval sur deux. Le pilier est bien plus solide !</li><li>Un pilier large tient mieux qu'un pilier fin.</li><li>Les deux piliers doivent avoir la même hauteur, sinon la route penche.</li><li>Le test : le camion-benne chargé traverse sans que le pont bouge.</li></ul>
+<p class="big"><b>Chacun pose ses briques :</b> une équipe construit un pilier, l'autre équipe le deuxième, et tout le monde ensemble pose le tablier.</p>
 </div>
 </section>
 
