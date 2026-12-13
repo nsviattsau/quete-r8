@@ -56,12 +56,12 @@ Projet familial non officiel, sans lien avec les auteurs ou l'éditeur d'Anatole
 | 2 | La devinette du jardin | L'escargot | Пакетик №2 самосвала |
 | 3 | La suite mystère (J F M A M J ?) | J | Пакетик №3 самосвала |
 | 4 | Le garage d'Anatole | La bleue | Инструкция самосвала |
-| **5** | **Стройка 1 · Le camion-benne (Technic 42233), 5 min** | — | — |
+| **5** | **Стройка 1 · Le camion-benne (Technic 42233), 10 min** | — | — |
 | 6 | Les chiffres à l'envers | 5 | Пакетик №1 экскаватора |
 | 7 | L'invention | L'engrenage | Пакетик №2 экскаватора |
 | 8 | Le garage du chantier (3 véhicules, 10 roues) | 2 voitures | Пакетик №3 экскаватора |
 | 9 | Les camions du chantier (1, 2, 4, 7, 11, ?) | 16 | Инструкция экскаватора |
-| **10** | **Стройка 2 · La pelleteuse (Technic 42233), 5 min** | — | — |
+| **10** | **Стройка 2 · La pelleteuse (Technic 42233), 10 min** | — | — |
 | 11 | Encore des lettres (L M M J V S ?) | D | Пакетик Duplo №1 + карточка «défi», часть 1 |
 | 12 | Qui vit dans la rivière ? | Le poisson | Пакетик Duplo №2 + карточка «défi», часть 2 |
 | 13 | Les piliers du pont | 4 | Картонная дорога |
