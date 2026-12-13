@@ -100,7 +100,7 @@ button{font:inherit;cursor:pointer}
 .role .rn{display:block;font-family:var(--hand);font-size:22px;color:var(--ink);line-height:1.1}
 .role .rj{display:block}
 .find.library{border-color:var(--red);background:#fff4c4}.find.library small{color:var(--red)}
-.cipher{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-family:var(--hand);font-size:clamp(26px,7vw,36px);letter-spacing:.14em;color:var(--ink);background:#fff;border:2px dashed var(--seyes-strong);border-radius:10px;padding:10px 12px}
+.cipher{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-family:"Andika",Verdana,sans-serif;font-weight:700;font-size:clamp(26px,7vw,36px);letter-spacing:.14em;color:var(--ink);background:#fff;border:2px dashed var(--seyes-strong);border-radius:10px;padding:10px 12px}
 .contains{font-size:14px;color:var(--green)}
 .launch{font-family:var(--hand);font-size:clamp(36px,10vw,56px);color:var(--red);text-align:center}
 .chap-row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:-6px}
@@ -521,7 +521,7 @@ function codePage(){
   <ol class="todo">
    <li>Avec le <b>décodeur n°2</b> (les symboles), lisez le papier codé : il vous donne une lettre, la <b>lettre-clé</b>. Elle dit comment régler le décodeur n°1.</li>
    <li>Tournez le <b>décodeur n°1</b> pour mettre le <b>A rouge</b> juste en face de la lettre-clé <b>noire</b>. Ne bougez plus la roue !</li>
-   <li>Pour chaque lettre noire du message, écrivez la lettre <b>rouge</b> qui est en face.</li>
+   <li>Pour chaque lettre noire du message, écrivez la lettre <b>rouge</b> qui est en face.${/\d/.test(words.join(''))?'':' Attention : dans ce message, il n\'y a que des lettres, pas de chiffres !'}</li>
    <li>Allez-y ! Mais la porte ne s'ouvre qu'avec le code secret du club : <b>${KNOCKS[club.knock]||KNOCKS[0]}</b>.</li>
   </ol>
   <div class="cipher">${words.map(w=>`<span>${w}</span>`).join("")}</div>
