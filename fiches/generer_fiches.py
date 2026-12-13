@@ -112,6 +112,7 @@ ul,ol{{margin:1mm 0 2mm;padding-left:5mm}} li{{margin:.6mm 0}}
 .lab small{{font-size:9pt;color:#d1283a;font-family:"Fira Sans",sans-serif;margin-bottom:2mm}}
 .strip{{border:1px dashed #888;padding:3mm;margin:6mm 0}} .note{{font-size:9pt;color:#555}}
 .dot{{display:inline-block;width:3.2mm;height:3.2mm;border-radius:50%;vertical-align:middle;border:1px solid #333}} .steps{{font-size:12.5pt;line-height:1.4;padding-left:7mm}} .steps li{{margin:2.5mm 0}}
+.sym{{display:inline-block;width:22mm;height:16mm;border:2px solid #1d3a8a;border-radius:2mm;vertical-align:middle;margin-left:3mm}}
 .legend span{{display:inline-block;width:10mm;height:3mm;border:1px solid #5a3d1a;margin-right:1.5mm;vertical-align:middle}}
 </style></head><body>
 
@@ -148,6 +149,23 @@ ul,ol{{margin:1mm 0 2mm;padding-left:5mm}} li{{margin:.6mm 0}}
 <ul class="steps"><li>Croisez les briques comme dans un mur : une brique à cheval sur deux. Le pilier est bien plus solide !</li><li>Un pilier large tient mieux qu'un pilier fin.</li><li>Les deux piliers doivent avoir la même hauteur, sinon la route penche.</li><li>Le test : le camion-benne chargé traverse sans que le pont bouge.</li></ul>
 <p class="big"><b>Chacun pose ses briques :</b> une équipe construit un pilier, l'autre équipe le deuxième, et tout le monde ensemble pose le tablier.</p>
 </div>
+</section>
+
+<section class="page">
+<p class="note">Записка лежит вместе с дешифратором №2 (стр. 13). Нарисуйте в рамках символы с вашего дешифратора №2 тем же цветом; рамку «La lettre-clé» оставьте пустой, её заполнят дети.</p>
+<div class="card" style="height:auto;padding:8mm 10mm"><div class="tag">TOP SECRET</div>
+<h2>Le papier codé d'Anatole</h2>
+<ol class="steps"><li>Prenez le <b>décodeur n°2</b> (la roue aux symboles).</li>
+<li>Tournez la roue : placez le <b>A</b> en face de ce symbole :<span class="sym"></span></li>
+<li>Cherchez maintenant ce symbole :<span class="sym"></span><br>La lettre en face, c'est la <b>LETTRE-CLÉ</b> !</li>
+<li>La lettre-clé : <span class="sym" style="width:16mm"></span> &nbsp;Gardez-la pour le message secret.</li></ol>
+<p class="big" style="text-align:right;font-family:'Comic Relief',sans-serif;color:#d1283a">Anatole</p></div><hr class="cut"><div class="card" style="height:auto;padding:8mm 10mm"><div class="tag">TOP SECRET</div>
+<h2>Le papier codé d'Anatole</h2>
+<ol class="steps"><li>Prenez le <b>décodeur n°2</b> (la roue aux symboles).</li>
+<li>Tournez la roue : placez le <b>A</b> en face de ce symbole :<span class="sym"></span></li>
+<li>Cherchez maintenant ce symbole :<span class="sym"></span><br>La lettre en face, c'est la <b>LETTRE-CLÉ</b> !</li>
+<li>La lettre-clé : <span class="sym" style="width:16mm"></span> &nbsp;Gardez-la pour le message secret.</li></ol>
+<p class="big" style="text-align:right;font-family:'Comic Relief',sans-serif;color:#d1283a">Anatole</p></div>
 </section>
 
 <section class="page">
