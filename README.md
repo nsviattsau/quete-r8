@@ -7,7 +7,7 @@ Quête d'anniversaire interactive pour enfants (6–8 ans), dans l'esprit des av
 - Bonne réponse : tampon « Très bien ! » et la cachette de la pièce s'affiche.
 - Indice : chaque page propose un indice, mais celui qui le prend doit ensuite répondre à une question bonus.
 - Mauvaise réponse : « Oh non, encore une catastrophe ! », et on recule d'une page.
-- **4 chapitres, 13 énigmes, 3 constructions et un message codé** : le camion-benne et la pelleteuse (LEGO Technic 42233, 3 sacs + 1 notice chacun), un pont en briques DUPLO, puis deux décodeurs pour lire où se cache le Projet X (la bibliothèque d'Anatole).
+- **4 chapitres, 10 énigmes, 3 constructions et un message codé** : le camion-benne et la pelleteuse (LEGO Technic 42233, 3 sacs + 1 notice chacun), un pont en briques DUPLO, puis deux décodeurs pour lire où se cache le Projet X (la bibliothèque d'Anatole).
 - **Un seul rôle, le lecteur** : à chaque page, un autre enfant lit la question à voix haute et appuie sur la réponse. Tout le reste se fait ensemble. De 2 à 4 enfants, à choisir au début. Pas de points ni de classement.
 - **Fiches à imprimer** : [fiches/fiches-a-imprimer.pdf](fiches/fiches-a-imprimer.pdf).
 - **Le club** : avant la première énigme, la bande fonde son club (nom, surnoms, mot de passe, code secret pour frapper). À la fin, le mot de passe ouvre le Projet X et chacun devient membre officiel du club.
@@ -48,7 +48,7 @@ Projet familial non officiel, sans lien avec les auteurs ou l'éditeur d'Anatole
 
 **Распечатать:** [fiches/fiches-a-imprimer.pdf](fiches/fiches-a-imprimer.pdf) — таблица подготовки, карточка «Le défi du pont» для моста из Duplo (2 части), этикетки для пакетиков, картонная дорога.
 
-«Проект X» Анатоля — его секретная библиотека (подарок имениннику). 4 главы: самосвал, экскаватор, мост, дешифраторы. 13 загадок, 3 стройки и шифровка, около часа. Каждая загадка ведёт к тайнику, где лежит пакетик деталей или кусок инструкции. Играют от 2 до 4 детей (число выбирается при старте). Одна роль — чтец: на каждой странице читает следующий ребёнок по кругу, ищут и строят все вместе.
+«Проект X» Анатоля — его секретная библиотека (подарок имениннику). 4 главы: самосвал, экскаватор, мост, дешифраторы. 10 загадок, 3 стройки и шифровка, около часа. Каждая загадка ведёт к тайнику, где лежит пакетик деталей или кусок инструкции. Играют от 2 до 4 детей (число выбирается при старте). Одна роль — чтец: на каждой странице читает следующий ребёнок по кругу, ищут и строят все вместе.
 
 | Стр. | Задание | Ответ | Что в тайнике |
 |---|---|---|---|
@@ -62,13 +62,10 @@ Projet familial non officiel, sans lien avec les auteurs ou l'éditeur d'Anatole
 | 8 | Le garage du chantier (3 véhicules, 10 roues) | 2 voitures | Пакетик №3 экскаватора |
 | 9 | Les camions du chantier (1, 2, 4, 7, 11, ?) | 16 | Инструкция экскаватора |
 | **10** | **Стройка 2 · La pelleteuse (Technic 42233), 10 min** | — | — |
-| 11 | Encore des lettres (L M M J V S ?) | D | Пакетик Duplo №1 + карточка «défi», часть 1 |
-| 12 | Qui vit dans la rivière ? | Le poisson | Пакетик Duplo №2 + карточка «défi», часть 2 |
-| 13 | Les piliers du pont | 4 | Картонная дорога |
-| **14** | **Стройка 3 · Le pont en DUPLO, 10 min** | — | — |
-| 15 | La devinette de la nuit | La lettre N | Дешифратор №1 (буквы) |
-| 16 | La dernière page | L'âge | Дешифратор №2 (символы) + записка с ключом |
-| 17 | Le message secret (шифровка на сайте) | тайник библиотеки | Библиотека: книги и игра для именинника |
+| **11** | **Стройка 3 · Le pont en DUPLO, 10 min** (детали Duplo и карточку «défi» выдаёт взрослый) | — | — |
+| 12 | La devinette de la nuit | La lettre N | Дешифратор №1 (буквы) |
+| 13 | La dernière page | L'âge | Дешифратор №2 (символы) + записка с ключом |
+| 14 | Le message secret (шифровка на сайте) | тайник библиотеки | Библиотека: книги и игра для именинника |
 
 Перед первой загадкой — «Fondation du club»: дети придумывают название клуба, прозвища, пароль и секретный стук; дальше сайт зовёт их по прозвищам. В конце: стук в дверь детской секретным кодом, пароль клуба на сайте открывает «Projet X», на экране подарков — «membres officiels du club», раздайте карточки и значки из журнала.
 
@@ -76,7 +73,7 @@ Projet familial non officiel, sans lien avec les auteurs ou l'éditeur d'Anatole
 
 **Инструкции LEGO:** Technic 42233 — бумажные инструкции из коробки (самосвал и экскаватор, целиком). Детали каждой модели заранее разложить на 3 пакетика.
 
-**Мост из Duplo:** «река» на полу чуть уже самой длинной детали Duplo; пакетик №1 — кирпичики для двух опор, №2 — длинные детали для настила; дети строят по карточке «Le défi du pont» из нашего PDF (стр. 2), сверху кладут картонную дорогу, и самосвал проезжает.
+**Мост из Duplo:** «река» на полу чуть уже самой длинной детали Duplo; перед стройкой взрослый сам выдаёт детали Duplo и карточку «Le défi du pont» из нашего PDF (стр. 2); дети строят опоры и настил, и самосвал проезжает.
 
 **Правила:** ошибка отбрасывает на страницу назад, но никогда за пройденную стройку. Подсказка стоит бонусного вопроса. Таймер только для поддержки, без штрафа.
 
