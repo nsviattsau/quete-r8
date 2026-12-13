@@ -100,7 +100,7 @@ button{font:inherit;cursor:pointer}
 .role .rn{display:block;font-family:var(--hand);font-size:22px;color:var(--ink);line-height:1.1}
 .role .rj{display:block}
 .find.library{border-color:var(--red);background:#fff4c4}.find.library small{color:var(--red)}
-.cipher{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-family:var(--hand);font-size:clamp(26px,7vw,36px);letter-spacing:.14em;color:var(--ink);background:#fff;border:2px dashed var(--seyes-strong);border-radius:10px;padding:10px 12px}
+.cipher{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-family:"Andika",Verdana,sans-serif;font-weight:700;font-size:clamp(26px,7vw,36px);letter-spacing:.14em;color:var(--ink);background:#fff;border:2px dashed var(--seyes-strong);border-radius:10px;padding:10px 12px}
 .contains{font-size:14px;color:var(--green)}
 .launch{font-family:var(--hand);font-size:clamp(36px,10vw,56px);color:var(--red);text-align:center}
 .chap-row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:-6px}
@@ -165,23 +165,23 @@ const RIDDLES={
   extra:`<div class="code">12 · 21 · 14 · 5</div>`, answers:["PUCE","LUNE","TUBE"], ok:1, hide:"Sous un coussin du canapé",
   hint:"La première lettre est le L, car L = 12. Comptez sur vos doigts à partir de A !"},
  escargot:{title:"La devinette du jardin", text:"Anatole a trouvé une petite bête dans la cour de l'école : « Je porte ma maison sur mon dos et je laisse une trace qui brille. » Qui est-ce ?",
-  answers:["La tortue","Le hérisson","L'escargot"], ok:2, hide:"Dans le panier à chaussures de l'entrée",
+  answers:["La tortue","Le hérisson","L'escargot"], ok:2, hide:"Sous le sapin de Noël",
   hint:"Elle est très lente, elle a des antennes et elle sort quand il pleut."},
  mois:{title:"La suite mystère", text:"Anatole a trouvé cette suite de lettres sur le tableau de la classe. Quelle lettre vient ensuite ?",
-  extra:`<div class="code">J F M A M J ?</div>`, answers:["K","J","A"], ok:1, hide:"Derrière les livres de l'étagère",
+  extra:`<div class="code">J F M A M J ?</div>`, answers:["K","J","A"], ok:1, hide:"Derrière l'étagère",
   hint:"Ce ne sont pas des lettres au hasard : ce sont les premières lettres de mots que l'on dit 12 fois par an… Janvier, Février…"},
  garage:{title:"Le garage d'Anatole", text:"Anatole range 3 voitures sur une ligne. La rouge est à gauche de la bleue. La verte est à droite de la bleue. Quelle voiture est au milieu ?",
-  answers:["La rouge","La bleue","La verte"], ok:1, hide:"Sous le tapis de l'entrée",
+  answers:["La rouge","La bleue","La verte"], ok:1, hide:"Sous le tapis de la chambre des enfants",
   hint:"Dessinez trois carrés sur une ligne et coloriez-les en suivant la phrase."},
  lettren:{title:"La devinette de la nuit", text:"« Je commence la nuit et je finis le matin. » Qui suis-je ?",
-  answers:["La lune","La lettre N","Le rêve"], ok:1, hide:"Sous le paillasson de la porte d'entrée",
+  answers:["La lune","La lettre N","Le rêve"], ok:1, hide:"Sous le tapis de l'entrée",
   hint:"Regardez bien comment s'écrivent les mots « nuit » et « matin » : première et dernière lettre…"},
  miroir:{title:"Les chiffres à l'envers", text:"Anatole a écrit chaque chiffre deux fois : une fois à l'endroit, une fois dans le miroir. Quel dessin vient ensuite ?",
   extra:`<div class="mirror">${[0,1,2,3,4].map(fig).join("")}${fig("?")}</div>`,
-  answers:[fig(6),fig(5),fig(9)], ok:1, hide:"Sous la nappe de la table",
+  answers:[fig(6),fig(5),fig(9)], ok:1, hide:"Dans la boîte de mouchoirs, sur la table",
   hint:"Cachez la moitié gauche de chaque dessin avec votre main. Le premier dessin, c'est 0. Et ensuite : 1, 2, 3, 4… ?"},
  engrenage:{title:"L'invention", text:"Dans la boîte d'Anatole, il manque une pièce : « J'ai des dents, mais je ne mords pas. Je fais tourner mes voisines. » Qu'est-ce que c'est ?",
-  answers:["Le peigne","L'engrenage","La fusée"], ok:1, hide:"Dans la salle de bain, près des serviettes",
+  answers:["Le peigne","L'engrenage","La fusée"], ok:1, hide:"Dans la salle de bain, près de la poubelle",
   hint:"On en trouve dans les montres, les vélos et les machines. C'est une petite roue."},
  jours:{title:"Encore des lettres !", text:"Sur la page suivante, une autre suite. Quelle lettre manque ?",
   extra:`<div class="code">L M M J V S ?</div>`, answers:["T","S","D"], ok:2, hide:"Dans la boîte à jouets de la chambre",
@@ -193,13 +193,13 @@ const RIDDLES={
   answers:["4","5","6"], ok:0, hide:"Dans le panier à linge",
   hint:"Dessinez 5 traits debout et comptez les espaces entre eux."},
  roues:{title:"Le garage du chantier", text:"Dans le garage du chantier, il y a des vélos et des voitures. Anatole compte 3 véhicules et 10 roues en tout. Combien y a-t-il de voitures ?",
-  answers:["1","2","3"], ok:1, hide:"Dans le placard de la cuisine, en bas",
+  answers:["1","2","3"], ok:1, hide:"En bas du frigo",
   hint:"Essayez avec 3 vélos : ça fait 6 roues. Il en manque 4… Chaque fois qu'on change un vélo en voiture, on gagne 2 roues."},
  compte:{title:"Les camions du chantier", text:"Sur le chantier, Anatole compte les camions qui arrivent : 1, puis 2, puis 4, puis 7, puis 11… Combien de camions arriveront ensuite ?",
-  answers:["15","16","18"], ok:1, hide:"Dans un tiroir de la cuisine",
+  answers:["15","16","18"], ok:1, hide:"Dans la chambre des enfants, sous la boîte de jeux du milieu",
   hint:"Regardez de combien on avance à chaque fois : +1, puis +2, puis +3…"},
  age:{title:"La dernière page", text:"« Je monte, je monte et je ne redescends jamais. Aujourd'hui, c'est ma fête ! » Qui suis-je ?",
-  answers:["L'âge","La fusée","L'ascenseur"], ok:0, hide:"Dans un tiroir du bureau",
+  answers:["L'âge","La fusée","L'ascenseur"], ok:0, hide:"Sur le bureau de Lev",
   hint:"Ça se compte en années. Le jour de l'anniversaire, on a un an de plus !"}
 };
 /* Question bonus : obligatoire quand on a pris un indice. */
@@ -217,14 +217,14 @@ const OOPS=["Oh non, encore une catastrophe !","Patatras ! La boîte est tombée
 
 /* Missions de construction : LEGO Technic 42233 (camion-benne, pelleteuse) et un pont en briques DUPLO. */
 const MISSIONS=[
- {title:"Le camion-benne", min:5, story:"Pour transporter le Projet X, il me faut un camion-benne. Mais il est en morceaux !",
+ {title:"Le camion-benne", min:10, story:"Pour transporter le Projet X, il me faut un camion-benne. Mais il est en morceaux !",
   todo:["Ouvrez les 3 sacs du camion-benne.","Suivez la notice et construisez le camion ensemble. Chacun pose des pièces à son tour !","Vérifiez que la benne bascule et que les roues tournent.","Gardez bien le camion : il devra traverser le pont !"],
   check:"L'adulte vérifie que le camion-benne est complet et qu'il roule."},
- {title:"La pelleteuse", min:5, story:"Il faut maintenant charger le camion. Pour ça, il me faut ma pelleteuse… en morceaux, elle aussi !",
+ {title:"La pelleteuse", min:10, story:"Il faut maintenant charger le camion. Pour ça, il me faut ma pelleteuse… en morceaux, elle aussi !",
   todo:["Ouvrez les 3 sacs de la pelleteuse.","Suivez la notice et construisez la pelleteuse ensemble.","Le test : la pelleteuse dépose une petite pièce dans la benne du camion !"],
   check:"L'adulte vérifie que la pelleteuse est complète et qu'elle a chargé le camion."},
  {title:"Le pont", min:10, story:"Une rivière nous sépare de la cachette du Projet X ! Il faut construire un pont assez solide pour mon camion-benne.",
-  todo:["Ouvrez les 2 sacs de briques et assemblez les deux morceaux de la fiche du défi.","Construisez un pilier de chaque côté de la rivière, puis le tablier d'un pilier à l'autre. Les briques ne touchent pas l'eau !","Posez la route en carton et faites passer le camion-benne chargé !"],
+  todo:["L'adulte vous donne les briques DUPLO et la fiche du défi.","Construisez un pilier de chaque côté de la rivière, puis le tablier d'un pilier à l'autre. Les briques ne touchent pas l'eau !","Faites passer le camion-benne chargé sur le pont !"],
   check:"L'adulte vérifie que le pont tient et que le camion-benne a traversé sans tomber dans l'eau."}
 ];
 /* Parcours : 4 chapitres. r = énigme (id), find = ce qu'il y a dans la cachette ; m = mission. */
@@ -240,9 +240,6 @@ const ROUTE=[
  {c:1,r:"roues",find:"Le sac n°3 de la pelleteuse"},
  {c:1,r:"compte",find:"La notice de la pelleteuse"},
  {c:1,m:1},
- {c:2,r:"jours",find:"Le sac de briques n°1 et la fiche du défi, morceau 1"},
- {c:2,r:"poisson",find:"Le sac de briques n°2 et la fiche du défi, morceau 2"},
- {c:2,r:"arches",find:"La route en carton"},
  {c:2,m:2},
  {c:3,r:"lettren",find:"Le décodeur n°1 d'Anatole : la roue aux lettres noires et rouges. Gardez-le bien !"},
  {c:3,r:"age",find:"Le décodeur n°2 : la roue aux symboles… et un papier codé d'Anatole !"},
@@ -257,7 +254,7 @@ const ROLES=[
 ];
 
 /* Stockage local. */
-const K_HIDES="anatole-cachettes-v4", K_OLD="anatole-cachettes-v3", K_PROG="anatole-progression-v3", K_NAMES="anatole-noms-v1", K_PIN="anatole-code-v1";
+const K_HIDES="anatole-cachettes-v5", K_OLD="anatole-cachettes-v3-inutilise", K_PROG="anatole-progression-v4", K_NAMES="anatole-noms-v1", K_PIN="anatole-code-v1";
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
@@ -524,7 +521,7 @@ function codePage(){
   <ol class="todo">
    <li>Avec le <b>décodeur n°2</b> (les symboles), lisez le papier codé : il vous donne une lettre, la <b>lettre-clé</b>. Elle dit comment régler le décodeur n°1.</li>
    <li>Tournez le <b>décodeur n°1</b> pour mettre le <b>A rouge</b> juste en face de la lettre-clé <b>noire</b>. Ne bougez plus la roue !</li>
-   <li>Pour chaque lettre noire du message, écrivez la lettre <b>rouge</b> qui est en face.</li>
+   <li>Pour chaque lettre noire du message, écrivez la lettre <b>rouge</b> qui est en face.${/\d/.test(words.join(''))?'':' Attention : dans ce message, il n\'y a que des lettres, pas de chiffres !'}</li>
    <li>Allez-y ! Mais la porte ne s'ouvre qu'avec le code secret du club : <b>${KNOCKS[club.knock]||KNOCKS[0]}</b>.</li>
   </ol>
   <div class="cipher">${words.map(w=>`<span>${w}</span>`).join("")}</div>
